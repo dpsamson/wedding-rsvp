@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+# Wedding RSVP Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## A full-stack wedding RSVP website built for a real event — guests search their name to find their table assignment and confirm attendance, with responses saved instantly to a live guest list.
 
-Currently, two official plugins are available:
+### Overview
+Instead of a traditional backend + database, this project uses Google Sheets as a lightweight database, accessed through a custom Google Apps Script API. This keeps hosting free, makes the guest list trivially easy for non-technical event organizers (the couple) to edit directly in Sheets, and avoids the overhead of running a server for a single-event, low-traffic site.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Features
+- Guest lookup — search by name to retrieve table number and role (guest/entourage)
+- RSVP confirmation — accept/decline with an optional message, written back to the sheet in real time
+- Smooth scroll storytelling — animated sections (Hero, Photo moments, Details, Venue, Entourage, Sponsors) using Framer Motion
+- Interactive directions — embedded Google Maps with dynamic routing from the guest's starting location
+- Floating music player — Spotify playlist embed, expandable/collapsible
+- Responsive design across mobile and desktop
 
-## React Compiler
+### Tech Stack
+Frontend: React · TypeScript · Tailwind CSS · Framer Motion Backend/API: Google Apps Script (handles GET for lookup, POST for RSVP submission) Database: Google Sheets Other integrations: Google Maps embed, Spotify embed
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### How It Works
+- Guest enters their name on the RSVP form
+- Frontend sends a GET request to the Apps Script endpoint with the name as a query param
+- Apps Script searches the connected Google Sheet and returns a JSON response (found/not found, table number, role)
+- On confirmation, frontend sends a POST request with attendance status + optional message
+- Apps Script appends/updates the corresponding row in the Sheet
 
-## Expanding the ESLint configuration
+### Project Structure
+src/
+├── App.tsx           # Root component, assembles all sections
+├── Hero.tsx          # Landing section with nav + title animation
+├── polaroids.tsx     # Scroll-triggered photo moments
+├── details.tsx       # Ceremony & reception details
+├── venuedeets.tsx    # Directions with embedded map + route input
+├── sponsors.tsx      # Principal sponsors list
+├── entourage.tsx     # Wedding party / entourage list
+├── RSVPModal.tsx     # Guest search + RSVP submission logic
+└── player.tsx         # Floating Spotify player
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Setup
+- Clone the repo
+- npm install
+- Set up a Google Sheet with columns for name, table, role, and attendance
+- Deploy a Google Apps Script web app connected to that sheet (see [your Apps Script setup notes/link])
+- Replace GOOGLE_SCRIPT_URL in RSVPModal.tsx with your deployed script URL
+- npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+> This project is dedicated for my sister's wedding to incorporate a modern style and easily accessible log for the invitiation responses.
