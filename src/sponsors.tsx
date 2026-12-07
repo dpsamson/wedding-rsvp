@@ -80,7 +80,7 @@ export default function Sponsors() {
           <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-[#D4AF37] opacity-60"></div>
 
           <div className="relative grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
-            <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-[1px] bg-gradient-to-b from-transparent via-[#e6e6df] to-transparent -translate-x-1/2"></div>
+            <div className="hidden md:block absolute top-0 bottom-0 left-1/2 w-px bg-linear-to-b from-transparent via-[#e6e6df] to-transparent -translate-x-1/2"></div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} variants={listVariants} className="flex flex-col">
               <h3 className="mb-8 text-xl font-semibold tracking-widest uppercase text-[#D4AF37] font-sans">Ninong</h3>

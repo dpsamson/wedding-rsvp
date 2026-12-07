@@ -1,146 +1,215 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { weddingConfig } from './config/wedding';
+
+type VenueTab = 'church' | 'reception' | 'directions';
 
 export default function VenueDetails() {
-  const [activeTab, setActiveTab] = useState('church');
+  const [activeTab, setActiveTab] = useState<VenueTab>('church');
   const [originInput, setOriginInput] = useState('');
-  // New state to hold the confirmed starting location for the embedded map route
-  const [routeOrigin, setRouteOrigin] = useState(''); 
+  const [routeOrigin, setRouteOrigin] = useState('');
 
-  const locations = {
-    church: {
-      title: "The Ceremony",
-      name: "San Roque Parish Church",
-      address: "Colago Ave, San Pablo City, Laguna",
-      time: "---- PM",
-      mapQuery: "San+Roque+Parish+Church+San+Pablo+City+Laguna"
-    },
-    reception: {
-      title: "The Venue",
-      name: "Auravel Grande Hotel and Resort",
-      address: "San Francisco Calihan, San Pablo City, Laguna",
-      time: "---- PM",
-      mapQuery: "Auravel+Grande+Hotel+and+Resort+San+Pablo+City+Laguna"
-    }
-  };
-
-  const active = locations[activeTab as keyof typeof locations];
+  const { church, reception } = weddingConfig.venues;
+  const activeVenue = activeTab === 'reception' ? reception : church;
 
   const handleDirections = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!originInput) return;
-    // Instead of opening a new tab, we set the route origin to update the iframe src
-    setRouteOrigin(originInput);
+    const trimmed = originInput.trim();
+    if (!trimmed) return;
+    setRouteOrigin(trimmed);
   };
 
-  // Helper function to build the correct Google Maps embed URL
   const getMapSrc = () => {
-    // 1. If viewing the general directions tab (Church to Reception)
     if (activeTab === 'directions') {
-      return `https://maps.google.com/maps?saddr=${locations.church.mapQuery}&daddr=${locations.reception.mapQuery}&output=embed`;
+      return `https://maps.google.com/maps?saddr=${church.mapQuery}&daddr=${reception.mapQuery}&output=embed`;
     }
-    
-    // 2. If the user entered their own starting location
     if (routeOrigin) {
-      return `https://maps.google.com/maps?saddr=${encodeURIComponent(routeOrigin)}&daddr=${active.mapQuery}&output=embed`;
+      return `https://maps.google.com/maps?saddr=${encodeURIComponent(routeOrigin)}&daddr=${activeVenue.mapQuery}&output=embed`;
     }
-
-    // 3. Default: Just show the pinned location
-    return `https://maps.google.com/maps?q=${active.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    return `https://maps.google.com/maps?q=${activeVenue.mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
   };
+
+  const churchToReceptionMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${church.mapQuery}&destination=${reception.mapQuery}`;
 
   return (
-    <div className="py-24 bg-[#FAFAF5] border-t border-[#e6e6df]" id="logistics">
+    <section className="py-24 bg-[#FAFAF5] border-t border-[#e6e6df] scroll-mt-16" id="logistics">
       <div className="max-w-6xl px-4 mx-auto lg:px-8">
-        <h2 className="mb-12 text-5xl text-center text-[#3E5340] font-serif">Directions</h2>
-        
-        {/* lg:flex-row keeps it side-by-side on desktop, flex-col stacks it on mobile */}
+        <h2 className="mb-12 text-4xl sm:text-5xl text-center text-[#3E5340] font-serif">
+          Directions
+        </h2>
+
         <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
-          
-          {/* Left Side: Details & Input */}
-          <div className="flex-1 space-y-8 lg:max-w-md">
-            
+          {/* Left Side: Details, Quick Navigation Buttons & Route Input */}
+          <div className="flex-1 space-y-6 lg:max-w-md">
             {/* Tabs */}
             <div className="flex gap-4 border-b border-[#e6e6df] pb-4 font-sans uppercase tracking-widest text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
-              <button 
-                onClick={() => { setActiveTab('church'); setRouteOrigin(''); }} // Clear route when switching tabs
-                className={`pb-2 transition-colors ${activeTab === 'church' ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]' : 'text-stone-400 hover:text-stone-600'}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('church');
+                  setRouteOrigin('');
+                }}
+                className={`pb-2 transition-colors ${
+                  activeTab === 'church'
+                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    : 'text-stone-400 hover:text-stone-600'
+                }`}
               >
                 The Church
               </button>
-              <button 
-                onClick={() => { setActiveTab('reception'); setRouteOrigin(''); }}
-                className={`pb-2 transition-colors ${activeTab === 'reception' ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]' : 'text-stone-400 hover:text-stone-600'}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('reception');
+                  setRouteOrigin('');
+                }}
+                className={`pb-2 transition-colors ${
+                  activeTab === 'reception'
+                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    : 'text-stone-400 hover:text-stone-600'
+                }`}
               >
                 The Reception
               </button>
-              <button 
-                onClick={() => { setActiveTab('directions'); setRouteOrigin(''); }}
-                className={`pb-2 transition-colors ${activeTab === 'directions' ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]' : 'text-stone-400 hover:text-stone-600'}`}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('directions');
+                  setRouteOrigin('');
+                }}
+                className={`pb-2 transition-colors ${
+                  activeTab === 'directions'
+                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    : 'text-stone-400 hover:text-stone-600'
+                }`}
               >
                 Church to Venue
               </button>
             </div>
 
-            <motion.div 
+            <motion.div
               key={activeTab}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              className="space-y-4 font-serif"
+              transition={{ duration: 0.25 }}
+              className="space-y-3 font-serif"
             >
               {activeTab !== 'directions' ? (
                 <>
-                  <p className="text-sm italic text-[#D4AF37] font-sans">{active.title}</p>
-                  <h3 className="text-3xl text-stone-800">{active.name}</h3>
-                  <p className="text-lg text-stone-600">{active.address}</p>
-                  <p className="text-lg text-stone-600">Starts at {active.time}</p>
+                  <p className="text-sm italic text-[#D4AF37] font-sans">{activeVenue.title}</p>
+                  <h3 className="text-2xl sm:text-3xl text-stone-800">{activeVenue.name}</h3>
+                  <p className="text-base sm:text-lg text-stone-600">{activeVenue.address}</p>
+                  <p className="text-base sm:text-lg text-stone-600">
+                    Starts at {activeVenue.time}
+                  </p>
+
+                  {/* One-Tap Mobile Navigation Buttons */}
+                  <div className="pt-3 flex flex-wrap gap-2.5 font-sans">
+                    <a
+                      href={activeVenue.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2B3A2C] transition-colors"
+                    >
+                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                      Google Maps
+                    </a>
+                    <a
+                      href={activeVenue.wazeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-[#3E5340]/40 bg-[#fdfdfb] text-[#3E5340] text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                    >
+                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11" />
+                      </svg>
+                      Open in Waze
+                    </a>
+                  </div>
                 </>
               ) : (
-                <div>
+                <div className="space-y-4">
                   <h3 className="text-2xl text-stone-800">Route from Church to Venue</h3>
-                  <p className="mt-2 text-lg text-stone-600 font-sans">The map shows the standard route from {locations.church.name} to {locations.reception.name}.</p>
+                  <p className="text-base sm:text-lg text-stone-600 font-sans">
+                    Standard driving route from {church.name} to {reception.name}.
+                  </p>
+                  <div className="pt-1 flex flex-wrap gap-2.5 font-sans">
+                    <a
+                      href={churchToReceptionMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2B3A2C] transition-colors"
+                    >
+                      Open Route in Google Maps
+                    </a>
+                    <a
+                      href={reception.wazeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-[#3E5340]/40 bg-[#fdfdfb] text-[#3E5340] text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                    >
+                      Navigate in Waze
+                    </a>
+                  </div>
                 </div>
               )}
             </motion.div>
 
-            {/* User Location Input Form (Hidden on the 'Directions' tab) */}
+            {/* User Location Input Form */}
             {activeTab !== 'directions' && (
-              <form onSubmit={handleDirections} className="pt-6">
-                <label className="block mb-2 text-sm text-stone-600 font-sans">Plan your route from your location</label>
+              <form onSubmit={handleDirections} className="pt-4 border-t border-[#e6e6df]">
+                <label className="block mb-2 text-sm text-stone-600 font-sans">
+                  Preview route from your location
+                </label>
                 <div className="flex flex-col gap-2 sm:flex-row">
-                  <input 
-                    type="text" 
-                    placeholder="Enter starting location..." 
+                  <input
+                    type="text"
+                    placeholder="Enter starting location..."
                     value={originInput}
                     onChange={(e) => setOriginInput(e.target.value)}
                     required
                     className="flex-1 p-3 border rounded-sm border-[#e6e6df] focus:ring-1 focus:ring-[#3E5340] outline-none font-sans text-sm bg-[#fdfdfb]"
                   />
-                  <button type="submit" className="px-6 py-3 text-sm text-white transition-colors rounded-sm bg-[#3E5340] hover:bg-[#2B3A2C] font-sans whitespace-nowrap">
+                  <button
+                    type="submit"
+                    className="px-6 py-3 text-sm text-white transition-colors rounded-sm bg-[#3E5340] hover:bg-[#2B3A2C] font-sans whitespace-nowrap"
+                  >
                     Show Route
                   </button>
                 </div>
+                {routeOrigin && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRouteOrigin('');
+                      setOriginInput('');
+                    }}
+                    className="mt-2 text-xs font-sans text-stone-500 underline hover:text-[#3E5340]"
+                  >
+                    Reset map pin
+                  </button>
+                )}
               </form>
             )}
           </div>
 
           {/* Right Side: Integrated Live Map */}
-          {/* h-[400px] on mobile, lg:h-[600px] makes it much taller on desktop */}
-          <div className="flex-1 w-full h-[400px] lg:h-[600px] bg-stone-200 rounded-sm shadow-inner overflow-hidden border border-[#e6e6df]">
+          <div className="flex-1 w-full h-96 lg:h-[600px] bg-stone-200 rounded-sm shadow-inner overflow-hidden border border-[#e6e6df]">
             <iframe
-              title="Google Map"
+              title="Wedding Venue Map"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
               allowFullScreen
-              // This src dynamically updates based on the state above
               src={getMapSrc()}
-            ></iframe>
+            />
           </div>
-
         </div>
       </div>
-    </div>
+    </section>
   );
 }
