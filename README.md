@@ -37,10 +37,12 @@ src/
 
 ### Setup
 - Clone the repo
-- npm install
-- Set up a Google Sheet with columns for name, table, role, and attendance
-- Deploy a Google Apps Script web app connected to that sheet (see [your Apps Script setup notes/link])
-- Replace GOOGLE_SCRIPT_URL in RSVPModal.tsx with your deployed script URL
-- npm run dev
+- `npm install`
+- Copy `.env.example` to `.env.local` and set `VITE_GOOGLE_SCRIPT_URL`
+- Set up a Google Sheet with Row 1 columns: `Name`, `Group`, `Table`, `Role`, `Attending`, `Message`, `UpdatedAt`
+  - Leave `Group` blank for solo guests; give family members or +1s the same `Group` name to enable household RSVP
+- Paste `google-apps-script/Code.gs` into Extensions → Apps Script and deploy as a Web App (**Execute as: Me**, **Who has access: Anyone**)
+- Update wedding details, photos, and prenup video URL in `src/config/wedding.ts`
+- `npm run dev`
 
 > This project is dedicated for my sister's wedding to incorporate a modern style and easily accessible log for the invitiation responses.
