@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
-import heroBg from './assets/testing.gif';
+import { weddingConfig } from './config/wedding';
 
 export default function Hero() {
+  const { couple, date } = weddingConfig;
+
   // Smooth scroll function
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
@@ -12,21 +14,10 @@ export default function Hero() {
   };
 
   return (
-    <div id="home" className="relative flex flex-col items-center justify-center min-h-screen font-serif overflow-hidden">
-      
-      {/* Big Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBg} 
-          alt="Couple" 
-          className="object-cover w-full h-full opacity-40"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#fdfdfb]"></div>
-      </div>
-      
+    <div id="home" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 font-serif overflow-hidden">
       {/* Navbar */}
       <nav className="absolute top-0 left-0 right-0 z-40 flex flex-col gap-4 md:flex-row items-center justify-between px-8 py-6">
-        <div className="text-xl tracking-widest text-stone-800">N & J</div>
+        <div className="text-xl tracking-widest text-stone-800">{couple.monogram}</div>
         
         {/* Added the onClick handler to all links for smooth scrolling */}
         <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-xs md:text-sm tracking-widest uppercase font-sans text-stone-600">
@@ -47,29 +38,29 @@ export default function Hero() {
         transition={{ duration: 1, delay: 0.2 }}
         className="relative z-10 text-center"
       >
-        <p className="mb-4 text-sm italic tracking-widest text-stone-700 font-sans">
-          you're cordially invited<br/>to the adventure that is...
+        <p className="mb-4 text-xs sm:text-sm italic tracking-widest text-stone-700 font-sans">
+          {couple.inviteLine1}<br/>{couple.inviteLine2}
         </p>
         
         <h1 
-          className="text-[6rem] md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-sm"
+          className="text-6xl sm:text-7xl md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-sm"
           style={{
             backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
             backgroundSize: '200% auto',
             animation: 'shine 6s linear infinite'
           }}
         >
-          NIJI Photography whaaaat
+          {couple.heroTitle}
         </h1>
         <p
-          className="mt-4 text-4xl tracking-tight text-transparent bg-clip-text"
+          className="mt-4 text-2xl sm:text-3xl md:text-4xl tracking-widest text-transparent bg-clip-text"
           style={{
             backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
             backgroundSize: '200% auto',
             animation: 'shine 6s linear infinite'
           }}
         >
-          04-24-2027
+          {date.display}
         </p>
       </motion.div>
 

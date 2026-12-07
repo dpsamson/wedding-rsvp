@@ -11,7 +11,7 @@ const moments = [
 
 export default function Polaroids() {
   return (
-    <div className="bg-[#FAFAF5] relative z-10" id="story">
+    <div className="bg-[#FAFAF5]/70 backdrop-blur-[1px] relative z-10" id="story">
       
       {/* Sticky Animated Background Orbs */}
       <div className="sticky top-0 w-full h-screen overflow-hidden pointer-events-none z-0">
