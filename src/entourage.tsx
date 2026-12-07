@@ -1,15 +1,8 @@
 import { motion } from 'framer-motion';
-import maidofhonor from './assets/women.png';
-import bestman from './assets/men.png';
+import { weddingConfig } from './config/wedding';
 
 export default function Entourage() {
-  const vips = [
-    { role: "Best Man", name: "Kian Tamia Samson" },
-    { role: "Maid of Honor", name: "Kian Tamia Samson" }
-  ];
-
-  const groomsmen = ["Kian Tamia Samson", "Kian Tamia Samson", "Kian Tamia Samson", "Kian Tamia Samson"];
-  const bridesmaids = ["Kian Tamia Samson", "Kian Tamia Samson", "Kian Tamia Samson", "Kian Tamia Samson"];
+  const { vips, groomsmen, bridesmaids } = weddingConfig.entourage;
 
   return (
     <div className="relative py-32 bg-[#FAFAF5] text-[#3E5340] overflow-hidden" id="entourage">
@@ -36,10 +29,8 @@ export default function Entourage() {
               {/* Clean arch frame with centered Filipiniana SVG Crest */}
               <div className="relative flex items-center justify-center w-64 h-80 mb-6 bg-[#fdfdfb] rounded-t-full border-4 border-[#D4AF37]/50 shadow-xl overflow-hidden">
                 
-                {vip.role === "Maid of Honor" ? (
-                  <img src={maidofhonor} alt="Maid of Honor" className="w-full h-full object-cover" />
-                ) : vip.role === "Best Man" ? (
-                  <img src={bestman} alt="Best Man" className="w-full h-full object-cover" />
+                {vip.image ? (
+                  <img src={vip.image} alt={vip.role} className="w-full h-full object-cover" />
                 ) : (
                   <svg viewBox="0 0 100 100" className="w-24 h-24 text-[#D4AF37] opacity-60" fill="currentColor">
                     <path d="M50 0L54 35L85 15L65 46L100 50L65 54L85 85L54 65L50 100L46 65L15 85L35 54L0 50L35 46L15 15L46 35L50 0Z" />

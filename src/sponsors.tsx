@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { weddingConfig } from './config/wedding';
 
 // Quick sub-component for the floating background elements
 const FloatingAccents = () => {
@@ -42,8 +43,7 @@ const FloatingAccents = () => {
 };
 
 export default function Sponsors() {
-  const ninongs = ["Mr. Juan Dela Cruz", "Mr.", "Mr.", "Mr.", "Mr.", "Mr.", "Mr.", "Mr.", "Mr."];
-  const ninangs = ["Ms. Maria Clara", "Ms.", "Ms.", "Ms.", "Ms.", "Ms.", "Ms.", "Ms.", "Ms."];
+  const { ninongs, ninangs } = weddingConfig.sponsors;
 
   const listVariants = {
     hidden: { opacity: 0 },
