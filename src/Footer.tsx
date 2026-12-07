@@ -1,0 +1,60 @@
+import { weddingConfig } from './config/wedding';
+
+export default function Footer() {
+  const { couple, date, venues } = weddingConfig;
+
+  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault();
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  return (
+    <footer className="bg-[#3E5340] text-[#FAFAF5] border-t border-[#D4AF37]/30 py-16 px-6">
+      <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
+        {/* Monogram Crest */}
+        <div className="relative flex items-center justify-center w-24 h-24 rounded-full border border-[#D4AF37]/60 bg-[#4a5c50]/60 shadow-inner mb-6">
+          <div className="absolute inset-1.5 rounded-full border border-[#D4AF37]/30" />
+          <span className="font-serif text-2xl tracking-widest text-[#fcebaf]">
+            {couple.monogram}
+          </span>
+        </div>
+
+        <p className="font-serif text-xl sm:text-2xl tracking-wide text-[#fcebaf]">
+          {date.longDisplay}
+        </p>
+        <p className="mt-1 font-sans text-xs sm:text-sm tracking-widest uppercase text-stone-300">
+          {venues.church.city}
+        </p>
+
+        {couple.hashtag && (
+          <p className="mt-4 font-sans text-xs tracking-[0.2em] uppercase text-[#D4AF37]">
+            {couple.hashtag}
+          </p>
+        )}
+
+        {/* Quick Links */}
+        <div className="mt-8 pt-6 border-t border-[#FAFAF5]/15 w-full max-w-md flex flex-wrap justify-center gap-x-6 gap-y-2 font-sans text-xs tracking-widest uppercase text-stone-300">
+          <a href="#home" onClick={(e) => scrollToSection(e, 'home')} className="hover:text-[#fcebaf] transition-colors">
+            Top
+          </a>
+          <a href="#details" onClick={(e) => scrollToSection(e, 'details')} className="hover:text-[#fcebaf] transition-colors">
+            Details
+          </a>
+          <a href="#logistics" onClick={(e) => scrollToSection(e, 'logistics')} className="hover:text-[#fcebaf] transition-colors">
+            Directions
+          </a>
+          <a href="#rsvp" onClick={(e) => scrollToSection(e, 'rsvp')} className="hover:text-[#fcebaf] transition-colors">
+            RSVP
+          </a>
+        </div>
+
+        <p className="mt-6 font-sans text-xs text-stone-400">
+          With love, {couple.displayName}
+        </p>
+      </div>
+    </footer>
+  );
+}

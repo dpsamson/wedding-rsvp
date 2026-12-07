@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import AmbientVideo from './AmbientVideo';
+import Navbar from './Navbar';
 import Hero from './Hero';
 import Polaroids from './polaroids';
 import Details from './details';
@@ -7,6 +8,7 @@ import VenueDetails from './venuedeets';
 import Sponsors from './sponsors';
 import Entourage from './entourage';
 import RSVPModal from './RSVPModal';
+import Footer from './Footer';
 import FloatingPlayer from './player';
 import { weddingConfig } from './config/wedding';
 
@@ -39,6 +41,7 @@ export default function App() {
   return (
     <div className="relative bg-[#FAFAF5] text-stone-800 min-h-screen">
       <AmbientVideo isMuted={isVideoMuted} />
+      <Navbar />
       <Hero />
       <FloatingPlayer
         isOpen={isSpotifyOpen}
@@ -54,6 +57,7 @@ export default function App() {
         <Sponsors />
         <Entourage />
         <RSVPModal />
+        <Footer />
       </div>
     </div>
   );

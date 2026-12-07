@@ -1,69 +1,163 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from './config/wedding';
+import { downloadIcsFile, getGoogleCalendarUrl } from './utils/calendar';
+
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  isPast: boolean;
+}
+
+function calculateTimeLeft(targetIso: string): TimeLeft {
+  const diff = new Date(targetIso).getTime() - Date.now();
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isPast: true };
+  }
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    isPast: false,
+  };
+}
 
 export default function Hero() {
   const { couple, date } = weddingConfig;
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calculateTimeLeft(date.iso));
+  const [showCalendarOptions, setShowCalendarOptions] = useState(false);
 
-  // Smooth scroll function
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
-    e.preventDefault();
-    const element = document.getElementById(targetId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setTimeLeft(calculateTimeLeft(date.iso));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [date.iso]);
+
+  const countdownUnits = [
+    { label: 'Days', value: timeLeft.days },
+    { label: 'Hours', value: timeLeft.hours },
+    { label: 'Mins', value: timeLeft.minutes },
+    { label: 'Secs', value: timeLeft.seconds },
+  ];
 
   return (
-    <div id="home" className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 font-serif overflow-hidden">
-      {/* Navbar */}
-      <nav className="absolute top-0 left-0 right-0 z-40 flex flex-col gap-4 md:flex-row items-center justify-between px-8 py-6">
-        <div className="text-xl tracking-widest text-stone-800">{couple.monogram}</div>
-        
-        {/* Added the onClick handler to all links for smooth scrolling */}
-        <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-xs md:text-sm tracking-widest uppercase font-sans text-stone-600">
-          <a href="#home" onClick={(e) => handleScroll(e, 'home')} className="hover:text-stone-800 transition-colors">Home</a>
-          <a href="#story" onClick={(e) => handleScroll(e, 'story')} className="hover:text-stone-800 transition-colors">Our Story</a>
-          <a href="#details" onClick={(e) => handleScroll(e, 'details')} className="hover:text-stone-800 transition-colors">Details</a>
-          <a href="#logistics" onClick={(e) => handleScroll(e, 'logistics')} className="hover:text-stone-800 transition-colors">Directions</a>
-          <a href="#sponsors" onClick={(e) => handleScroll(e, 'sponsors')} className="hover:text-stone-800 transition-colors">Sponsors</a>
-          <a href="#entourage" onClick={(e) => handleScroll(e, 'entourage')} className="hover:text-stone-800 transition-colors">Entourage</a>
-          <a href="#rsvp" onClick={(e) => handleScroll(e, 'rsvp')} className="hover:text-[#4a5c50] font-bold transition-colors">RSVP</a>
-        </div>
-      </nav>
-
-      {/* Main Title Area */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }} 
-        animate={{ opacity: 1, y: 0 }} 
-        transition={{ duration: 1, delay: 0.2 }}
-        className="relative z-10 text-center"
+    <section
+      id="home"
+      className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-20 pb-12 font-serif overflow-hidden"
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.15 }}
+        className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full"
       >
         <p className="mb-4 text-xs sm:text-sm italic tracking-widest text-stone-700 font-sans">
-          {couple.inviteLine1}<br/>{couple.inviteLine2}
+          {couple.inviteLine1}
+          <br />
+          {couple.inviteLine2}
         </p>
-        
-        <h1 
-          className="text-6xl sm:text-7xl md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-sm"
+
+        <h1
+          className="text-6xl sm:text-7xl md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-xs"
           style={{
             backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
             backgroundSize: '200% auto',
-            animation: 'shine 6s linear infinite'
+            animation: 'shine 6s linear infinite',
           }}
         >
           {couple.heroTitle}
         </h1>
+
         <p
           className="mt-4 text-2xl sm:text-3xl md:text-4xl tracking-widest text-transparent bg-clip-text"
           style={{
             backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
             backgroundSize: '200% auto',
-            animation: 'shine 6s linear infinite'
+            animation: 'shine 6s linear infinite',
           }}
         >
           {date.display}
         </p>
+
+        {/* Live Countdown */}
+        <div className="mt-8 w-full max-w-md">
+          {timeLeft.isPast ? (
+            <p className="px-6 py-3 rounded-full bg-[#FAFAF5]/80 backdrop-blur-md border border-[#D4AF37]/40 text-sm tracking-widest uppercase font-sans text-[#3E5340]">
+              Happily Ever After
+            </p>
+          ) : (
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 px-3 py-3 sm:px-5 sm:py-4 rounded-xl bg-[#FAFAF5]/75 backdrop-blur-md border border-[#D4AF37]/35 shadow-sm">
+              {countdownUnits.map((unit) => (
+                <div key={unit.label} className="flex flex-col items-center">
+                  <span className="text-xl sm:text-3xl font-serif text-[#3E5340] tabular-nums">
+                    {String(unit.value).padStart(2, '0')}
+                  </span>
+                  <span className="mt-0.5 text-[10px] sm:text-xs tracking-widest uppercase font-sans text-stone-500">
+                    {unit.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Add to Calendar */}
+        <div className="mt-6 flex flex-col items-center gap-2.5 font-sans">
+          <button
+            type="button"
+            onClick={() => setShowCalendarOptions((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2c3b2e] transition-colors shadow-sm"
+          >
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            Add to Calendar
+          </button>
+
+          {showCalendarOptions && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex flex-wrap justify-center gap-2"
+            >
+              <a
+                href={getGoogleCalendarUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-full bg-[#FAFAF5]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#3E5340] text-xs tracking-wider uppercase hover:bg-[#f2f1e8] transition-colors"
+              >
+                Google Calendar
+              </a>
+              <button
+                type="button"
+                onClick={downloadIcsFile}
+                className="px-4 py-2 rounded-full bg-[#FAFAF5]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#3E5340] text-xs tracking-wider uppercase hover:bg-[#f2f1e8] transition-colors"
+              >
+                Apple / Outlook (.ics)
+              </button>
+            </motion.div>
+          )}
+        </div>
       </motion.div>
 
-    </div>
+      {/* Subtle Scroll Cue */}
+      <motion.div
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-stone-500/80 font-sans text-[10px] tracking-[0.25em] uppercase flex flex-col items-center gap-1 pointer-events-none"
+      >
+        <span>Scroll</span>
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </motion.div>
+    </section>
   );
 }
