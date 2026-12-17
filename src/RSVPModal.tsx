@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { weddingConfig } from './config/wedding';
+import LeafSprig from './LeafSprig';
 
 interface GuestMember {
   name: string;
@@ -212,11 +213,13 @@ export default function RSVPModal() {
 
   return (
     <section
-      className="py-24 sm:py-32 bg-[#4a5c50] flex justify-center px-4 md:px-8 scroll-mt-16"
+      className="py-24 sm:py-32 bg-olive-deep flex justify-center px-4 md:px-8 scroll-mt-16"
       id="rsvp"
     >
-      <div className="relative w-full max-w-2xl p-6 sm:p-10 md:p-12 bg-[#FAFAF5] rounded-sm shadow-2xl border-t-4 border-[#D4AF37]">
-        <h2 className="mb-2 text-3xl sm:text-4xl text-center font-serif text-[#3E5340]">
+      <div className="relative w-full max-w-2xl p-6 sm:p-10 md:p-12 bg-ivory rounded-sm shadow-2xl border-t-4 border-mocha overflow-hidden">
+        <LeafSprig className="absolute -top-3 -right-3 w-16 h-24 sm:w-20 sm:h-28 rotate-[200deg] opacity-40 pointer-events-none" />
+        <LeafSprig className="absolute -bottom-4 -left-3 w-16 h-24 sm:w-20 sm:h-28 rotate-[20deg] opacity-40 pointer-events-none" />
+        <h2 className="relative mb-2 text-3xl sm:text-4xl text-center font-serif text-olive-deep">
           RSVP
         </h2>
 
@@ -227,9 +230,9 @@ export default function RSVPModal() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="p-6 sm:p-8 mt-6 text-center border rounded-sm bg-[#fdfdfb] border-[#D4AF37]/40 text-[#3E5340] space-y-4"
+              className="p-6 sm:p-8 mt-6 text-center border rounded-sm bg-paper border-mocha/40 text-olive-deep space-y-4"
             >
-              <div className="mx-auto w-12 h-12 rounded-full bg-[#3E5340]/10 flex items-center justify-center text-[#3E5340]">
+              <div className="mx-auto w-12 h-12 rounded-full bg-olive-deep/10 flex items-center justify-center text-olive-deep">
                 <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
@@ -247,7 +250,7 @@ export default function RSVPModal() {
                 <button
                   type="button"
                   onClick={() => setStatus('IDLE')}
-                  className="px-4 py-2 text-xs tracking-widest uppercase border border-[#3E5340]/30 rounded-sm text-[#3E5340] hover:bg-stone-100 transition-colors"
+                  className="px-4 py-2 text-xs tracking-widest uppercase border border-olive-deep/30 rounded-sm text-olive-deep hover:bg-stone-100 transition-colors"
                 >
                   Edit Response
                 </button>
@@ -269,11 +272,11 @@ export default function RSVPModal() {
               className="mt-6"
             >
               {/* Welcome Header */}
-              <div className="p-5 mb-6 border border-stone-200 rounded-sm bg-[#fdfdfb]">
-                <p className="text-xs tracking-widest uppercase font-sans text-[#D4AF37]">
+              <div className="p-5 mb-6 border border-stone-200 rounded-sm bg-paper">
+                <p className="text-xs tracking-widest uppercase font-sans text-mocha-deep">
                   {isGroupParty ? 'Party Invitation' : 'Personal Invitation'}
                 </p>
-                <h3 className="mt-1 text-2xl font-serif text-[#3E5340]">
+                <h3 className="mt-1 text-2xl font-serif text-olive-deep">
                   Welcome, {party.partyName}
                 </h3>
                 {!isGroupParty && party.members[0] && (
@@ -283,7 +286,7 @@ export default function RSVPModal() {
                     </p>
                     <p>
                       Assigned to:{' '}
-                      <span className="font-semibold text-[#D4AF37]">
+                      <span className="font-semibold text-mocha-deep">
                         Table {party.members[0].table}
                       </span>
                     </p>
@@ -292,7 +295,7 @@ export default function RSVPModal() {
               </div>
 
               {hasExistingRsvp && (
-                <div className="mb-6 px-4 py-3 rounded-sm bg-[#D4AF37]/10 border border-[#D4AF37]/40 text-xs sm:text-sm font-sans text-[#3E5340]">
+                <div className="mb-6 px-4 py-3 rounded-sm bg-mocha/10 border border-mocha/40 text-xs sm:text-sm font-sans text-olive-deep">
                   We already have a response on file — feel free to review or update it below.
                 </div>
               )}
@@ -300,7 +303,7 @@ export default function RSVPModal() {
               <form onSubmit={handleSubmit} className="space-y-6 font-sans">
                 {/* Attendance Controls */}
                 <div className="space-y-3">
-                  <label className="block text-sm tracking-wide text-[#3E5340]">
+                  <label className="block text-sm tracking-wide text-olive-deep">
                     {isGroupParty
                       ? 'Please confirm attendance for each member of your party:'
                       : 'Will you be attending?'}
@@ -311,10 +314,10 @@ export default function RSVPModal() {
                     return (
                       <div
                         key={member.name}
-                        className="p-4 border border-stone-200 rounded-sm bg-[#fdfdfb] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-4 border border-stone-200 rounded-sm bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div>
-                          <p className="font-serif text-lg text-[#3E5340]">{member.name}</p>
+                          <p className="font-serif text-lg text-olive-deep">{member.name}</p>
                           {isGroupParty && (
                             <p className="text-xs text-stone-500">
                               {member.role} · Table {member.table}
@@ -330,8 +333,8 @@ export default function RSVPModal() {
                             }
                             className={`px-3.5 py-2.5 text-xs tracking-wider uppercase rounded-sm border transition-colors ${
                               selected === 'Yes'
-                                ? 'bg-[#3E5340] text-[#FAFAF5] border-[#3E5340] font-semibold'
-                                : 'bg-white text-stone-600 border-stone-300 hover:border-[#3E5340]'
+                                ? 'bg-olive-deep text-ivory border-olive-deep font-semibold'
+                                : 'bg-white text-stone-600 border-stone-300 hover:border-olive-deep'
                             }`}
                           >
                             Joyfully Accept
@@ -343,7 +346,7 @@ export default function RSVPModal() {
                             }
                             className={`px-3.5 py-2.5 text-xs tracking-wider uppercase rounded-sm border transition-colors ${
                               selected === 'No'
-                                ? 'bg-stone-700 text-[#FAFAF5] border-stone-700 font-semibold'
+                                ? 'bg-stone-700 text-ivory border-stone-700 font-semibold'
                                 : 'bg-white text-stone-600 border-stone-300 hover:border-stone-500'
                             }`}
                           >
@@ -357,7 +360,7 @@ export default function RSVPModal() {
 
                 {/* Optional Message */}
                 <div>
-                  <label className="block mb-2 text-sm tracking-wide text-[#3E5340]">
+                  <label className="block mb-2 text-sm tracking-wide text-olive-deep">
                     Message for the Couple (Optional)
                   </label>
                   <textarea
@@ -367,7 +370,7 @@ export default function RSVPModal() {
                     onChange={(e) => setMessage(e.target.value)}
                     disabled={isSubmitting}
                     placeholder="Leave a wish or advice..."
-                    className="w-full p-3 border rounded-sm border-stone-300 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none bg-[#fdfdfb] text-stone-800 resize-none disabled:opacity-60"
+                    className="w-full p-3 border rounded-sm border-stone-300 focus:border-mocha focus:ring-1 focus:ring-mocha outline-none bg-paper text-stone-800 resize-none disabled:opacity-60"
                   />
                 </div>
 
@@ -389,7 +392,7 @@ export default function RSVPModal() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex-1 py-3.5 text-sm text-[#FAFAF5] tracking-widest uppercase transition-colors rounded-sm bg-[#3E5340] hover:bg-[#2c3b2e] disabled:opacity-60"
+                    className="flex-1 py-3.5 text-sm text-ivory tracking-widest uppercase transition-colors rounded-sm bg-olive-deep hover:bg-olive-darker disabled:opacity-60"
                   >
                     {isSubmitting
                       ? 'Saving Response...'
@@ -414,7 +417,7 @@ export default function RSVPModal() {
 
               <form onSubmit={handleSearch} className="space-y-5 font-sans">
                 <div>
-                  <label className="block mb-2 text-sm tracking-wide text-[#3E5340]">
+                  <label className="block mb-2 text-sm tracking-wide text-olive-deep">
                     Please enter your name
                   </label>
                   <input
@@ -424,7 +427,7 @@ export default function RSVPModal() {
                     required
                     disabled={isSearching}
                     placeholder="e.g., Juan Dela Cruz"
-                    className="w-full p-4 text-base sm:text-lg border rounded-sm border-stone-300 focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37] outline-none bg-[#fdfdfb] text-stone-800"
+                    className="w-full p-4 text-base sm:text-lg border rounded-sm border-stone-300 focus:border-mocha focus:ring-1 focus:ring-mocha outline-none bg-paper text-stone-800"
                   />
                   {searchError && <p className="mt-2 text-sm text-red-600">{searchError}</p>}
                 </div>
@@ -432,7 +435,7 @@ export default function RSVPModal() {
                 <button
                   type="submit"
                   disabled={isSearching}
-                  className="w-full py-4 text-sm text-[#FAFAF5] tracking-widest uppercase transition-colors rounded-sm bg-[#3E5340] hover:bg-[#2c3b2e] disabled:opacity-60"
+                  className="w-full py-4 text-sm text-ivory tracking-widest uppercase transition-colors rounded-sm bg-olive-deep hover:bg-olive-darker disabled:opacity-60"
                 >
                   {isSearching ? 'Searching Guest List...' : 'Find Invitation'}
                 </button>
@@ -451,16 +454,16 @@ export default function RSVPModal() {
                           type="button"
                           disabled={isSearching}
                           onClick={() => handleSelectChoice(choice)}
-                          className="w-full text-left px-4 py-3 rounded-sm border border-stone-200 bg-[#fdfdfb] hover:border-[#D4AF37] hover:bg-stone-50 transition-colors flex items-center justify-between gap-2"
+                          className="w-full text-left px-4 py-3 rounded-sm border border-stone-200 bg-paper hover:border-mocha hover:bg-stone-50 transition-colors flex items-center justify-between gap-2"
                         >
                           <div>
-                            <p className="font-serif text-lg text-[#3E5340]">{choice.name}</p>
+                            <p className="font-serif text-lg text-olive-deep">{choice.name}</p>
                             <p className="text-xs text-stone-500">
                               {choice.role}
                               {choice.group ? ` · ${choice.group}` : ''}
                             </p>
                           </div>
-                          <span className="text-xs tracking-widest uppercase text-[#3E5340]">
+                          <span className="text-xs tracking-widest uppercase text-olive-deep">
                             Select →
                           </span>
                         </button>

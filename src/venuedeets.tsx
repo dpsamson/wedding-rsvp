@@ -32,9 +32,9 @@ export default function VenueDetails() {
   const churchToReceptionMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${church.mapQuery}&destination=${reception.mapQuery}`;
 
   return (
-    <section className="py-24 bg-[#FAFAF5] border-t border-[#e6e6df] scroll-mt-16" id="logistics">
+    <section className="py-24 bg-ivory border-t border-line scroll-mt-16" id="logistics">
       <div className="max-w-6xl px-4 mx-auto lg:px-8">
-        <h2 className="mb-12 text-4xl sm:text-5xl text-center text-[#3E5340] font-serif">
+        <h2 className="mb-12 text-4xl sm:text-5xl text-center text-olive-deep font-serif">
           Directions
         </h2>
 
@@ -42,7 +42,7 @@ export default function VenueDetails() {
           {/* Left Side: Details, Quick Navigation Buttons & Route Input */}
           <div className="flex-1 space-y-6 lg:max-w-md">
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-[#e6e6df] pb-4 font-sans uppercase tracking-widest text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
+            <div className="flex gap-4 border-b border-line pb-4 font-sans uppercase tracking-widest text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
               <button
                 type="button"
                 onClick={() => {
@@ -51,7 +51,7 @@ export default function VenueDetails() {
                 }}
                 className={`pb-2 transition-colors ${
                   activeTab === 'church'
-                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    ? 'text-olive-deep font-bold border-b-2 border-olive-deep'
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
@@ -65,7 +65,7 @@ export default function VenueDetails() {
                 }}
                 className={`pb-2 transition-colors ${
                   activeTab === 'reception'
-                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    ? 'text-olive-deep font-bold border-b-2 border-olive-deep'
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
@@ -79,7 +79,7 @@ export default function VenueDetails() {
                 }}
                 className={`pb-2 transition-colors ${
                   activeTab === 'directions'
-                    ? 'text-[#3E5340] font-bold border-b-2 border-[#3E5340]'
+                    ? 'text-olive-deep font-bold border-b-2 border-olive-deep'
                     : 'text-stone-400 hover:text-stone-600'
                 }`}
               >
@@ -96,7 +96,7 @@ export default function VenueDetails() {
             >
               {activeTab !== 'directions' ? (
                 <>
-                  <p className="text-sm italic text-[#D4AF37] font-sans">{activeVenue.title}</p>
+                  <p className="text-sm italic text-mocha-deep font-sans">{activeVenue.title}</p>
                   <h3 className="text-2xl sm:text-3xl text-stone-800">{activeVenue.name}</h3>
                   <p className="text-base sm:text-lg text-stone-600">{activeVenue.address}</p>
                   <p className="text-base sm:text-lg text-stone-600">
@@ -109,7 +109,7 @@ export default function VenueDetails() {
                       href={activeVenue.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2B3A2C] transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-olive-deep text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors"
                     >
                       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
@@ -121,7 +121,7 @@ export default function VenueDetails() {
                       href={activeVenue.wazeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-[#3E5340]/40 bg-[#fdfdfb] text-[#3E5340] text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-paper text-olive-deep text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
                     >
                       <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                         <polygon points="3 11 22 2 13 21 11 13 3 11" />
@@ -141,7 +141,7 @@ export default function VenueDetails() {
                       href={churchToReceptionMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2B3A2C] transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-olive-deep text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors"
                     >
                       Open Route in Google Maps
                     </a>
@@ -149,7 +149,7 @@ export default function VenueDetails() {
                       href={reception.wazeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-[#3E5340]/40 bg-[#fdfdfb] text-[#3E5340] text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-paper text-olive-deep text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
                     >
                       Navigate in Waze
                     </a>
@@ -160,7 +160,7 @@ export default function VenueDetails() {
 
             {/* User Location Input Form */}
             {activeTab !== 'directions' && (
-              <form onSubmit={handleDirections} className="pt-4 border-t border-[#e6e6df]">
+              <form onSubmit={handleDirections} className="pt-4 border-t border-line">
                 <label className="block mb-2 text-sm text-stone-600 font-sans">
                   Preview route from your location
                 </label>
@@ -171,11 +171,11 @@ export default function VenueDetails() {
                     value={originInput}
                     onChange={(e) => setOriginInput(e.target.value)}
                     required
-                    className="flex-1 p-3 border rounded-sm border-[#e6e6df] focus:ring-1 focus:ring-[#3E5340] outline-none font-sans text-sm bg-[#fdfdfb]"
+                    className="flex-1 p-3 border rounded-sm border-line focus:ring-1 focus:ring-olive-deep outline-none font-sans text-sm bg-paper"
                   />
                   <button
                     type="submit"
-                    className="px-6 py-3 text-sm text-white transition-colors rounded-sm bg-[#3E5340] hover:bg-[#2B3A2C] font-sans whitespace-nowrap"
+                    className="px-6 py-3 text-sm text-white transition-colors rounded-sm bg-olive-deep hover:bg-olive-darker font-sans whitespace-nowrap"
                   >
                     Show Route
                   </button>
@@ -187,7 +187,7 @@ export default function VenueDetails() {
                       setRouteOrigin('');
                       setOriginInput('');
                     }}
-                    className="mt-2 text-xs font-sans text-stone-500 underline hover:text-[#3E5340]"
+                    className="mt-2 text-xs font-sans text-stone-500 underline hover:text-olive-deep"
                   >
                     Reset map pin
                   </button>
@@ -197,7 +197,7 @@ export default function VenueDetails() {
           </div>
 
           {/* Right Side: Integrated Live Map */}
-          <div className="flex-1 w-full h-96 lg:h-[600px] bg-stone-200 rounded-sm shadow-inner overflow-hidden border border-[#e6e6df]">
+          <div className="flex-1 w-full h-96 lg:h-[600px] bg-stone-200 rounded-sm shadow-inner overflow-hidden border border-line">
             <iframe
               title="Wedding Venue Map"
               width="100%"

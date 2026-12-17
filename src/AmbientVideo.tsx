@@ -30,7 +30,7 @@ export default function AmbientVideo({ isMuted }: AmbientVideoProps) {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-[#FAFAF5]"
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-ivory"
     >
       {hasVideo ? (
         <video
@@ -43,7 +43,7 @@ export default function AmbientVideo({ isMuted }: AmbientVideoProps) {
           playsInline
           preload="metadata"
           onError={() => setVideoFailed(true)}
-          className="object-cover w-full h-full opacity-45"
+          className="object-cover w-full h-full opacity-65"
         />
       ) : (
         <img
@@ -54,7 +54,7 @@ export default function AmbientVideo({ isMuted }: AmbientVideoProps) {
       )}
 
       {/* Soft ivory gradient overlay for crisp text legibility across Hero & Story */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#FAFAF5]/50 via-[#FAFAF5]/35 to-[#FAFAF5]/85" />
+      <div className="absolute inset-0 bg-gradient-to-b from-ivory/35 via-ivory/20 to-ivory/80" />
     </div>
   );
 }

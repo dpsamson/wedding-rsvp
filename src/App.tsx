@@ -39,7 +39,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative bg-[#FAFAF5] text-stone-800 min-h-screen">
+    <div className="relative bg-ivory text-stone-800 min-h-screen">
       <AmbientVideo isMuted={isVideoMuted} />
       <Navbar />
       <Hero />

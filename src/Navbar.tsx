@@ -35,7 +35,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         isScrolled || isMobileMenuOpen
-          ? 'bg-[#FAFAF5]/85 backdrop-blur-md shadow-sm border-b border-[#e6e6df]/80'
+          ? 'bg-ivory/85 backdrop-blur-md shadow-sm border-b border-line/80'
           : 'bg-transparent'
       }`}
     >
@@ -44,7 +44,7 @@ export default function Navbar() {
         <a
           href="#home"
           onClick={(e) => scrollToSection(e, 'home')}
-          className="font-serif text-xl tracking-widest text-[#3E5340] hover:opacity-80 transition-opacity"
+          className="font-serif text-xl tracking-widest text-olive-deep hover:opacity-80 transition-opacity"
         >
           {weddingConfig.couple.monogram}
         </a>
@@ -56,7 +56,7 @@ export default function Navbar() {
               key={link.id}
               href={`#${link.id}`}
               onClick={(e) => scrollToSection(e, link.id)}
-              className="hover:text-[#3E5340] transition-colors"
+              className="hover:text-olive-deep transition-colors"
             >
               {link.label}
             </a>
@@ -64,7 +64,7 @@ export default function Navbar() {
           <a
             href="#rsvp"
             onClick={(e) => scrollToSection(e, 'rsvp')}
-            className="px-4 py-2 rounded-full bg-[#3E5340] text-[#FAFAF5] font-medium hover:bg-[#2c3b2e] transition-colors shadow-xs"
+            className="px-4 py-2 rounded-full bg-olive-deep text-ivory font-medium hover:bg-olive-darker transition-colors shadow-xs"
           >
             RSVP
           </a>
@@ -75,7 +75,7 @@ export default function Navbar() {
           <a
             href="#rsvp"
             onClick={(e) => scrollToSection(e, 'rsvp')}
-            className="px-3.5 py-2 rounded-full bg-[#3E5340] text-[#FAFAF5] text-xs font-sans font-medium tracking-widest uppercase hover:bg-[#2c3b2e] transition-colors"
+            className="px-3.5 py-2 rounded-full bg-olive-deep text-ivory text-xs font-sans font-medium tracking-widest uppercase hover:bg-olive-darker transition-colors"
           >
             RSVP
           </a>
@@ -84,7 +84,7 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
-            className="flex items-center justify-center w-11 h-11 rounded-full text-[#3E5340] hover:bg-stone-200/60 transition-colors"
+            className="flex items-center justify-center w-11 h-11 rounded-full text-olive-deep hover:bg-stone-200/60 transition-colors"
           >
             {isMobileMenuOpen ? (
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -110,7 +110,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden border-t border-[#e6e6df]/80 bg-[#FAFAF5]/95 backdrop-blur-md"
+            className="md:hidden overflow-hidden border-t border-line/80 bg-ivory/95 backdrop-blur-md"
           >
             <div className="flex flex-col px-6 py-4 space-y-1 font-sans text-xs tracking-widest uppercase text-stone-700">
               {NAV_LINKS.map((link) => (
@@ -118,7 +118,7 @@ export default function Navbar() {
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => scrollToSection(e, link.id)}
-                  className="py-3 border-b border-stone-200/60 last:border-b-0 hover:text-[#3E5340] transition-colors"
+                  className="py-3 border-b border-stone-200/60 last:border-b-0 hover:text-olive-deep transition-colors"
                 >
                   {link.label}
                 </a>

@@ -24,7 +24,7 @@ export default function FloatingPlayer({
           type="button"
           onClick={onToggleVideoMute}
           aria-label={isVideoMuted ? 'Unmute prenup video' : 'Mute prenup video'}
-          className="flex items-center gap-2 px-3.5 h-11 rounded-full bg-[#FAFAF5]/95 backdrop-blur-md text-[#3E5340] text-xs tracking-widest uppercase shadow-lg border border-[#D4AF37]/50 hover:bg-[#f2f1e8] transition-colors"
+          className="flex items-center gap-2 px-3.5 h-11 rounded-full bg-ivory/95 backdrop-blur-md text-olive-deep text-xs tracking-widest uppercase shadow-lg border border-mocha/50 hover:bg-champagne transition-colors"
         >
           {isVideoMuted ? (
             <>
@@ -37,7 +37,7 @@ export default function FloatingPlayer({
             </>
           ) : (
             <>
-              <svg className="w-4 h-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg className="w-4 h-4 shrink-0 text-mocha-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M11 5L6 9H2v6h4l5 4V5z" />
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
@@ -55,13 +55,13 @@ export default function FloatingPlayer({
           width: isOpen ? 300 : 48,
         }}
         transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-        className="max-w-[calc(100vw-2rem)] overflow-hidden bg-[#FAFAF5]/95 backdrop-blur-md rounded-2xl shadow-2xl border border-[#D4AF37]/50 flex flex-col"
+        className="max-w-[calc(100vw-2rem)] overflow-hidden bg-ivory/95 backdrop-blur-md rounded-2xl shadow-2xl border border-mocha/50 flex flex-col"
       >
         <button
           type="button"
           onClick={onToggleOpen}
           aria-label={isOpen ? 'Close wedding playlist' : 'Open wedding playlist'}
-          className="flex items-center justify-between w-full h-12 px-3.5 shrink-0 text-[#3E5340] transition-colors hover:bg-[#e6e6df]/60"
+          className="flex items-center justify-between w-full h-12 px-3.5 shrink-0 text-olive-deep transition-colors hover:bg-line/60"
         >
           {isOpen ? (
             <>

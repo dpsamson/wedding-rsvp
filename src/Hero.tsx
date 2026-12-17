@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from './config/wedding';
 import { downloadIcsFile, getGoogleCalendarUrl } from './utils/calendar';
+import LeafSprig from './LeafSprig';
 
 interface TimeLeft {
   days: number;
@@ -49,6 +50,9 @@ export default function Hero() {
       id="home"
       className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 pt-20 pb-12 font-serif overflow-hidden"
     >
+      {/* Botanical corner accents, echoing the wedding deck */}
+      <LeafSprig className="absolute -top-4 -left-6 w-32 h-44 sm:w-44 sm:h-60 rotate-[140deg] opacity-60 pointer-events-none" />
+      <LeafSprig className="absolute -bottom-6 -right-6 w-32 h-44 sm:w-44 sm:h-60 -rotate-[30deg] opacity-60 pointer-events-none" />
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -64,7 +68,7 @@ export default function Hero() {
         <h1
           className="text-6xl sm:text-7xl md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-xs"
           style={{
-            backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
+            backgroundImage: 'linear-gradient(90deg, #4A5635, #C9AD8C, #6B7A4F, #4A5635)',
             backgroundSize: '200% auto',
             animation: 'shine 6s linear infinite',
           }}
@@ -75,7 +79,7 @@ export default function Hero() {
         <p
           className="mt-4 text-2xl sm:text-3xl md:text-4xl tracking-widest text-transparent bg-clip-text"
           style={{
-            backgroundImage: 'linear-gradient(90deg, #4a5c50, #fcebaf, #4a5c50)',
+            backgroundImage: 'linear-gradient(90deg, #4A5635, #C9AD8C, #6B7A4F, #4A5635)',
             backgroundSize: '200% auto',
             animation: 'shine 6s linear infinite',
           }}
@@ -86,14 +90,14 @@ export default function Hero() {
         {/* Live Countdown */}
         <div className="mt-8 w-full max-w-md">
           {timeLeft.isPast ? (
-            <p className="px-6 py-3 rounded-full bg-[#FAFAF5]/80 backdrop-blur-md border border-[#D4AF37]/40 text-sm tracking-widest uppercase font-sans text-[#3E5340]">
+            <p className="px-6 py-3 rounded-full bg-ivory/80 backdrop-blur-md border border-mocha/40 text-sm tracking-widest uppercase font-sans text-olive-deep">
               Happily Ever After
             </p>
           ) : (
-            <div className="grid grid-cols-4 gap-2 sm:gap-3 px-3 py-3 sm:px-5 sm:py-4 rounded-xl bg-[#FAFAF5]/75 backdrop-blur-md border border-[#D4AF37]/35 shadow-sm">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 px-3 py-3 sm:px-5 sm:py-4 rounded-xl bg-ivory/75 backdrop-blur-md border border-mocha/35 shadow-sm">
               {countdownUnits.map((unit) => (
                 <div key={unit.label} className="flex flex-col items-center">
-                  <span className="text-xl sm:text-3xl font-serif text-[#3E5340] tabular-nums">
+                  <span className="text-xl sm:text-3xl font-serif text-olive-deep tabular-nums">
                     {String(unit.value).padStart(2, '0')}
                   </span>
                   <span className="mt-0.5 text-[10px] sm:text-xs tracking-widest uppercase font-sans text-stone-500">
@@ -110,7 +114,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={() => setShowCalendarOptions((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#3E5340] text-[#FAFAF5] text-xs tracking-widest uppercase hover:bg-[#2c3b2e] transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-olive-deep text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors shadow-sm"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -131,14 +135,14 @@ export default function Hero() {
                 href={getGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full bg-[#FAFAF5]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#3E5340] text-xs tracking-wider uppercase hover:bg-[#f2f1e8] transition-colors"
+                className="px-4 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-mocha/50 text-olive-deep text-xs tracking-wider uppercase hover:bg-champagne transition-colors"
               >
                 Google Calendar
               </a>
               <button
                 type="button"
                 onClick={downloadIcsFile}
-                className="px-4 py-2 rounded-full bg-[#FAFAF5]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[#3E5340] text-xs tracking-wider uppercase hover:bg-[#f2f1e8] transition-colors"
+                className="px-4 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-mocha/50 text-olive-deep text-xs tracking-wider uppercase hover:bg-champagne transition-colors"
               >
                 Apple / Outlook (.ics)
               </button>

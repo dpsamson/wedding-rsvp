@@ -1,4 +1,23 @@
 @import "tailwindcss";
+
+/* Modern Filipiniana palette (from the Pamamanhikan deck) */
+@theme {
+  --color-olive: #6B7A4F;          /* Olive green — official */
+  --color-olive-deep: #4A5635;     /* Deep olive — dark sections & text (high contrast) */
+  --color-olive-darker: #3A4429;   /* Hover state for olive buttons */
+  --color-champagne: #F7E7CE;      /* Champagne — official */
+  --color-mocha: #C9AD8C;          /* Light mocha — official (borders, decor) */
+  --color-mocha-deep: #8A6D4B;     /* Darker mocha — readable accent text on light bg */
+  --color-butter: #F5E6A3;         /* Butter yellow — official (accents on dark bg) */
+  --color-dusty-beige: #B7A89B;    /* Ninang palette */
+  --color-ivory: #FCFAF4;          /* Warm ivory page background */
+  --color-paper: #FFFDF8;          /* Card background */
+  --color-line: #E8DFCC;           /* Soft champagne borders */
+
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
 @keyframes shine {
   to {
     background-position: 200% center;
