@@ -66,7 +66,7 @@ export default function Hero() {
         </p>
 
         <h1
-          className="text-6xl sm:text-7xl md:text-[8rem] leading-none tracking-tight text-transparent bg-clip-text drop-shadow-xs"
+          className="text-5xl sm:text-7xl md:text-[7.5rem] leading-tight tracking-tight text-transparent bg-clip-text drop-shadow-xs"
           style={{
             backgroundImage: 'linear-gradient(90deg, #4A5635, #C9AD8C, #6B7A4F, #4A5635)',
             backgroundSize: '200% auto',
