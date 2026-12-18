@@ -17,8 +17,11 @@ export default function Sponsors() {
       className="relative py-24 sm:py-32 bg-olive overflow-x-clip scroll-mt-16"
       id="sponsors"
     >
-      {/* Subtle drifting botanical accents */}
+      {/* Rich internal ambient orbs + drifting botanical accents */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-8 -left-16 w-96 h-96 rounded-full bg-butter/22 blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-champagne/14 blur-3xl" />
+        <div className="absolute bottom-12 -right-20 w-96 h-96 rounded-full bg-olive-deep/45 blur-3xl" />
         <motion.div
           className="absolute top-10 right-[6%] w-24 h-36 opacity-20"
           style={{ rotate: 24 }}
@@ -75,27 +78,28 @@ export default function Sponsors() {
             {pairs.map((pair, index) => (
               <motion.div
                 key={`${pair.ninong}-${pair.ninang}-${index}`}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.4, delay: (index % 4) * 0.05 }}
-                className="group relative px-5 py-5 bg-paper/95 border border-line/90 rounded-xl shadow-[0_8px_28px_rgba(45,54,31,0.14)] hover:-translate-y-0.5 hover:border-mocha transition-all text-center"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.45, delay: (index % 4) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="group relative px-5 py-5 glass-on-olive rounded-2xl transition-shadow hover:shadow-[0_18px_42px_rgba(34,41,23,0.26)] text-center"
               >
-                {/* Delicate corner hairline on hover */}
-                <span className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-mocha/50 rounded-tl-[2px]" />
-                <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-mocha/50 rounded-br-[2px]" />
+                {/* Delicate luminous corner hairlines */}
+                <span className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-butter/60 rounded-tl-[2px]" />
+                <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-butter/60 rounded-br-[2px]" />
 
-                <p className="font-serif text-base sm:text-lg text-olive-deep leading-snug">
+                <p className="font-serif text-base sm:text-lg text-ivory leading-snug">
                   {pair.ninong}
                 </p>
 
                 <div className="my-2 flex items-center justify-center gap-2.5">
-                  <span className="w-6 h-px bg-mocha/45" />
-                  <span className="font-serif italic text-xs text-mocha-deep">&amp;</span>
-                  <span className="w-6 h-px bg-mocha/45" />
+                  <span className="w-6 h-px bg-butter/45" />
+                  <span className="font-serif italic text-xs text-butter">&amp;</span>
+                  <span className="w-6 h-px bg-butter/45" />
                 </div>
 
-                <p className="font-serif text-base sm:text-lg text-olive-deep leading-snug">
+                <p className="font-serif text-base sm:text-lg text-ivory leading-snug">
                   {pair.ninang}
                 </p>
               </motion.div>

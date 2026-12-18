@@ -12,6 +12,10 @@ interface TimeLeft {
   isPast: boolean;
 }
 
+interface HeroProps {
+  ready?: boolean;
+}
+
 function calculateTimeLeft(targetIso: string): TimeLeft {
   const diff = new Date(targetIso).getTime() - Date.now();
   if (diff <= 0) {
@@ -26,7 +30,7 @@ function calculateTimeLeft(targetIso: string): TimeLeft {
   };
 }
 
-export default function Hero() {
+export default function Hero({ ready = true }: HeroProps) {
   const { couple, date } = weddingConfig;
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(() => calculateTimeLeft(date.iso));
   const [showCalendarOptions, setShowCalendarOptions] = useState(false);
@@ -53,10 +57,11 @@ export default function Hero() {
       {/* Botanical corner accents, echoing the wedding deck */}
       <LeafSprig className="absolute -top-4 -left-6 w-32 h-44 sm:w-44 sm:h-60 rotate-[140deg] opacity-60 pointer-events-none" />
       <LeafSprig className="absolute -bottom-6 -right-6 w-32 h-44 sm:w-44 sm:h-60 -rotate-[30deg] opacity-60 pointer-events-none" />
+
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.15 }}
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.98 }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full"
       >
         <p className="mb-4 text-xs sm:text-sm italic tracking-widest text-stone-700 font-sans">
@@ -87,14 +92,19 @@ export default function Hero() {
           {date.display}
         </p>
 
-        {/* Live Countdown */}
-        <div className="mt-8 w-full max-w-md">
+        {/* Frosted Glass Live Countdown */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 w-full max-w-md"
+        >
           {timeLeft.isPast ? (
-            <p className="px-6 py-3 rounded-full bg-ivory/80 backdrop-blur-md border border-mocha/40 text-sm tracking-widest uppercase font-sans text-olive-deep">
+            <p className="px-6 py-3 rounded-full glass-light text-sm tracking-widest uppercase font-sans text-olive-deep">
               Happily Ever After
             </p>
           ) : (
-            <div className="grid grid-cols-4 gap-2 sm:gap-3 px-3 py-3 sm:px-5 sm:py-4 rounded-xl bg-ivory/75 backdrop-blur-md border border-mocha/35 shadow-sm">
+            <div className="grid grid-cols-4 gap-2 sm:gap-3 px-3 py-3.5 sm:px-5 sm:py-4 rounded-2xl glass-light">
               {countdownUnits.map((unit) => (
                 <div key={unit.label} className="flex flex-col items-center">
                   <span className="text-xl sm:text-3xl font-serif text-olive-deep tabular-nums">
@@ -107,48 +117,63 @@ export default function Hero() {
               ))}
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* Add to Calendar */}
-        <div className="mt-6 flex flex-col items-center gap-2.5 font-sans">
-          <button
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.7, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 flex flex-col items-center gap-2.5 font-sans"
+        >
+          <motion.button
             type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => setShowCalendarOptions((prev) => !prev)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-olive-deep text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors shadow-sm"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-olive-deep/95 backdrop-blur-md text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors shadow-md"
           >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
               <line x1="16" y1="2" x2="16" y2="6" />
               <line x1="8" y1="2" x2="8" y2="6" />
               <line x1="3" y1="10" x2="21" y2="10" />
             </svg>
             Add to Calendar
-          </button>
+          </motion.button>
 
           {showCalendarOptions && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: -6, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               className="flex flex-wrap justify-center gap-2"
             >
               <a
                 href={getGoogleCalendarUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-mocha/50 text-olive-deep text-xs tracking-wider uppercase hover:bg-champagne transition-colors"
+                className="px-4 py-2 rounded-full glass-light text-olive-deep text-xs tracking-wider uppercase hover:bg-paper/90 transition-colors"
               >
                 Google Calendar
               </a>
               <button
                 type="button"
                 onClick={downloadIcsFile}
-                className="px-4 py-2 rounded-full bg-ivory/90 backdrop-blur-md border border-mocha/50 text-olive-deep text-xs tracking-wider uppercase hover:bg-champagne transition-colors"
+                className="px-4 py-2 rounded-full glass-light text-olive-deep text-xs tracking-wider uppercase hover:bg-paper/90 transition-colors"
               >
                 Apple / Outlook (.ics)
               </button>
             </motion.div>
           )}
-        </div>
+        </motion.div>
       </motion.div>
 
       {/* Subtle Scroll Cue */}
@@ -158,7 +183,15 @@ export default function Hero() {
         className="absolute bottom-6 left-1/2 -translate-x-1/2 text-stone-500/80 font-sans text-[10px] tracking-[0.25em] uppercase flex flex-col items-center gap-1 pointer-events-none"
       >
         <span>Scroll</span>
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </motion.div>

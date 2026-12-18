@@ -24,7 +24,7 @@ export default function FloatingPlayer({
           type="button"
           onClick={onToggleVideoMute}
           aria-label={isVideoMuted ? 'Unmute prenup video' : 'Mute prenup video'}
-          className="flex items-center gap-2 px-3.5 h-11 rounded-full bg-ivory/95 backdrop-blur-md text-olive-deep text-xs tracking-widest uppercase shadow-lg border border-mocha/50 hover:bg-champagne transition-colors"
+          className="flex items-center gap-2 px-3.5 h-11 rounded-full glass-light text-olive-deep text-xs tracking-widest uppercase hover:bg-paper/90 transition-colors"
         >
           {isVideoMuted ? (
             <>
@@ -55,7 +55,7 @@ export default function FloatingPlayer({
           width: isOpen ? 300 : 48,
         }}
         transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-        className="max-w-[calc(100vw-2rem)] overflow-hidden bg-ivory/95 backdrop-blur-md rounded-2xl shadow-2xl border border-mocha/50 flex flex-col"
+        className="max-w-[calc(100vw-2rem)] overflow-hidden glass-light rounded-2xl shadow-2xl flex flex-col"
       >
         <button
           type="button"

@@ -100,6 +100,20 @@ export default function Attire() {
       id="attire"
       className="relative py-24 sm:py-28 bg-champagne-soft border-t border-line overflow-hidden scroll-mt-16"
     >
+      {/* Richer internal ambient orbs so frosted glass cards visibly refract soft color */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 -left-16 w-88 h-88 rounded-full bg-olive/22 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-butter/35 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-6 -right-16 w-96 h-96 rounded-full bg-mocha/35 blur-3xl"
+      />
+
       {/* Subtle botanical corners */}
       <LeafSprig className="absolute -top-6 -right-6 w-28 h-40 sm:w-36 sm:h-48 rotate-[210deg] opacity-35 pointer-events-none" />
       <LeafSprig className="absolute -bottom-8 -left-6 w-28 h-40 sm:w-36 sm:h-48 rotate-[25deg] opacity-35 pointer-events-none" />
@@ -128,11 +142,12 @@ export default function Attire() {
           {guestPalette.map((swatch, index) => (
             <motion.div
               key={swatch.hex}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="bg-paper border border-line rounded-xl p-3 sm:p-4 shadow-xs text-center"
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="glass-light rounded-2xl p-3 sm:p-4 text-center transition-shadow hover:shadow-[0_18px_40px_rgba(74,86,53,0.12)]"
             >
               <div
                 className="w-full aspect-square rounded-lg border border-black/5 shadow-inner"
@@ -151,11 +166,11 @@ export default function Attire() {
 
         {/* Principal Sponsors Attire Card */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="relative mt-14 p-6 sm:p-10 md:p-12 bg-paper border border-line rounded-sm shadow-[0_10px_40px_rgba(74,86,53,0.06)]"
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mt-14 p-6 sm:p-10 md:p-12 glass-light rounded-2xl"
         >
           {/* Decorative Corner Accents */}
           <div className="absolute top-3.5 left-3.5 w-4 h-4 border-t border-l border-mocha opacity-60" />

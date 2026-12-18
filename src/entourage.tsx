@@ -26,7 +26,19 @@ export default function Entourage() {
         transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
       />
 
-      {/* Subtle botanical corners */}
+      {/* Richer internal ambient orbs + subtle botanical corners */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-20 -left-20 w-96 h-96 rounded-full bg-olive/22 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-butter/30 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-20 -right-20 w-96 h-96 rounded-full bg-mocha/30 blur-3xl"
+      />
       <LeafSprig className="absolute -top-6 -left-6 w-28 h-40 sm:w-36 sm:h-48 rotate-[135deg] opacity-30 pointer-events-none" />
       <LeafSprig className="absolute -bottom-8 -right-6 w-28 h-40 sm:w-36 sm:h-48 -rotate-[35deg] opacity-30 pointer-events-none" />
 
@@ -58,7 +70,7 @@ export default function Entourage() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="relative bg-olive-deep text-ivory border border-mocha/45 rounded-xl px-7 py-8 sm:py-9 shadow-[0_14px_36px_rgba(74,86,53,0.2)] flex flex-col items-center justify-center overflow-hidden"
+                className="relative bg-olive-deep/84 backdrop-blur-xl text-ivory border border-butter/40 rounded-2xl px-7 py-8 sm:py-9 shadow-[0_20px_48px_rgba(74,86,53,0.26),inset_0_1.5px_0_rgba(255,255,255,0.22)] flex flex-col items-center justify-center overflow-hidden"
               >
                 {/* Inset stationery frame */}
                 <span className="pointer-events-none absolute inset-2.5 rounded-lg border border-butter/25" />
@@ -87,7 +99,7 @@ export default function Entourage() {
               <motion.div
                 whileHover={{ y: -3 }}
                 transition={{ duration: 0.25 }}
-                className="relative bg-olive-deep text-ivory border border-mocha/45 rounded-xl px-7 py-8 sm:py-9 shadow-[0_14px_36px_rgba(74,86,53,0.2)] flex flex-col items-center justify-center overflow-hidden"
+                className="relative bg-olive-deep/84 backdrop-blur-xl text-ivory border border-butter/40 rounded-2xl px-7 py-8 sm:py-9 shadow-[0_20px_48px_rgba(74,86,53,0.26),inset_0_1.5px_0_rgba(255,255,255,0.22)] flex flex-col items-center justify-center overflow-hidden"
               >
                 {/* Inset stationery frame */}
                 <span className="pointer-events-none absolute inset-2.5 rounded-lg border border-butter/25" />
@@ -120,7 +132,7 @@ export default function Entourage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="relative bg-olive text-ivory border border-mocha/40 rounded-xl p-6 shadow-[0_10px_28px_rgba(74,86,53,0.16)] flex flex-col items-center overflow-hidden"
+                className="relative bg-olive/80 backdrop-blur-xl text-ivory border border-white/35 rounded-2xl p-6 shadow-[0_16px_36px_rgba(74,86,53,0.2),inset_0_1.5px_0_rgba(255,255,255,0.28)] flex flex-col items-center overflow-hidden"
               >
                 <span className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-butter/40" />
                 <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-butter/40" />
@@ -140,8 +152,14 @@ export default function Entourage() {
         </div>
 
         {/* 3. Groomsmen & Bridesmaids */}
-        <div className="mt-14 sm:mt-16 border-t border-line pt-14 sm:pt-16 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
-          <div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-14 sm:mt-16 border-t border-line pt-14 sm:pt-16 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+        >
+          <div className="glass-light rounded-2xl p-7 sm:p-8">
             <h3 className="mb-6 text-base sm:text-lg font-semibold tracking-widest uppercase text-mocha-deep font-sans">
               Groomsmen
             </h3>
@@ -156,7 +174,7 @@ export default function Entourage() {
               ))}
             </ul>
           </div>
-          <div>
+          <div className="glass-light rounded-2xl p-7 sm:p-8">
             <h3 className="mb-6 text-base sm:text-lg font-semibold tracking-widest uppercase text-mocha-deep font-sans">
               Bridesmaids
             </h3>
@@ -171,7 +189,7 @@ export default function Entourage() {
               ))}
             </ul>
           </div>
-        </div>
+        </motion.div>
 
         {/* 4. Bearers & Flower Girls */}
         <div className="mt-14 sm:mt-16 border-t border-line pt-14 sm:pt-16 space-y-12">
@@ -183,8 +201,9 @@ export default function Entourage() {
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="bg-olive/15 border border-olive/30 rounded-xl px-5 py-5 shadow-xs"
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-olive/18 backdrop-blur-xl border border-white/70 ring-1 ring-olive/20 rounded-2xl px-5 py-5 shadow-[0_12px_30px_rgba(74,86,53,0.10),inset_0_1.5px_0_rgba(255,255,255,0.8)]"
               >
                 <p className="text-xs font-semibold tracking-[0.2em] uppercase font-sans text-olive-deep/80">
                   {bearer.role}
@@ -202,13 +221,18 @@ export default function Entourage() {
               Flower Girls
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-              {flowerGirls.map((girl) => (
-                <div
+              {flowerGirls.map((girl, idx) => (
+                <motion.div
                   key={girl}
-                  className="bg-olive/15 border border-olive/30 rounded-lg px-4 py-3.5 font-serif text-base sm:text-lg text-olive-deep shadow-xs"
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="bg-olive/18 backdrop-blur-xl border border-white/70 ring-1 ring-olive/20 rounded-xl px-4 py-3.5 font-serif text-base sm:text-lg text-olive-deep shadow-[0_10px_24px_rgba(74,86,53,0.09),inset_0_1.5px_0_rgba(255,255,255,0.8)]"
                 >
                   {girl}
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

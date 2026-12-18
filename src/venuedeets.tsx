@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { weddingConfig } from './config/wedding';
 
@@ -8,6 +8,7 @@ export default function VenueDetails() {
   const [activeTab, setActiveTab] = useState<VenueTab>('church');
   const [originInput, setOriginInput] = useState('');
   const [routeOrigin, setRouteOrigin] = useState('');
+  const mapTopRef = useRef<HTMLDivElement | null>(null);
 
   const { church, reception } = weddingConfig.venues;
   const activeVenue = activeTab === 'reception' ? reception : church;
@@ -17,6 +18,12 @@ export default function VenueDetails() {
     const trimmed = originInput.trim();
     if (!trimmed) return;
     setRouteOrigin(trimmed);
+  };
+
+  const focusVenueOnMap = (tab: 'church' | 'reception') => {
+    setActiveTab(tab);
+    setRouteOrigin('');
+    mapTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const getMapSrc = () => {
@@ -31,16 +38,58 @@ export default function VenueDetails() {
 
   const churchToReceptionMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${church.mapQuery}&destination=${reception.mapQuery}`;
 
-  return (
-    <section className="py-24 bg-champagne-soft border-t border-line scroll-mt-16" id="logistics">
-      <div className="max-w-6xl px-4 mx-auto lg:px-8">
-        <h2 className="mb-12 text-4xl sm:text-5xl text-center text-olive-deep font-serif">
-          Directions
-        </h2>
+  const venueCards = [
+    { key: 'church' as const, venue: church },
+    { key: 'reception' as const, venue: reception },
+  ];
 
-        <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
-          {/* Left Side: Details, Quick Navigation Buttons & Route Input */}
-          <div className="flex-1 space-y-6 lg:max-w-md">
+  return (
+    <section
+      className="relative py-24 sm:py-28 bg-champagne-soft border-t border-line overflow-hidden scroll-mt-16"
+      id="details"
+    >
+      {/* Rich internal ambient orbs for visible frosted glass depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -right-16 w-96 h-96 rounded-full bg-olive/22 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/3 w-96 h-96 rounded-full bg-butter/30 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-16 w-96 h-96 rounded-full bg-mocha/35 blur-3xl"
+      />
+
+      <div id="logistics" className="relative z-10 max-w-6xl px-4 mx-auto lg:px-8 scroll-mt-20">
+        <motion.div
+          ref={mapTopRef}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 text-center scroll-mt-24"
+        >
+          <p className="text-xs tracking-[0.25em] uppercase font-sans text-mocha-deep">
+            When, Where &amp; Getting There
+          </p>
+          <h2 className="mt-2 text-4xl sm:text-5xl text-olive-deep font-serif">
+            Directions &amp; Details
+          </h2>
+          <div className="w-12 h-0.5 bg-mocha mx-auto mt-5" />
+        </motion.div>
+
+        {/* Top: Interactive Map & Directions */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
+          {/* Left Side: Glassmorphic Controls & Route Input */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="flex-1 space-y-6 lg:max-w-md glass-light rounded-2xl p-6 sm:p-8"
+          >
             {/* Tabs */}
             <div className="flex gap-4 border-b border-line pb-4 font-sans uppercase tracking-widest text-xs sm:text-sm overflow-x-auto whitespace-nowrap">
               <button
@@ -111,7 +160,15 @@ export default function VenueDetails() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-olive-deep text-ivory text-xs tracking-widest uppercase hover:bg-olive-darker transition-colors"
                     >
-                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <svg
+                        className="w-4 h-4 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                         <circle cx="12" cy="10" r="3" />
                       </svg>
@@ -121,9 +178,17 @@ export default function VenueDetails() {
                       href={activeVenue.wazeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-paper text-olive-deep text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-white/60 backdrop-blur-sm text-olive-deep text-xs tracking-widest uppercase hover:bg-white/90 transition-colors"
                     >
-                      <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <svg
+                        className="w-4 h-4 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
                         <polygon points="3 11 22 2 13 21 11 13 3 11" />
                       </svg>
                       Open in Waze
@@ -149,7 +214,7 @@ export default function VenueDetails() {
                       href={reception.wazeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-paper text-olive-deep text-xs tracking-widest uppercase hover:bg-stone-100 transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-olive-deep/40 bg-white/60 backdrop-blur-sm text-olive-deep text-xs tracking-widest uppercase hover:bg-white/90 transition-colors"
                     >
                       Navigate in Waze
                     </a>
@@ -171,7 +236,7 @@ export default function VenueDetails() {
                     value={originInput}
                     onChange={(e) => setOriginInput(e.target.value)}
                     required
-                    className="flex-1 p-3 border rounded-sm border-line focus:ring-1 focus:ring-olive-deep outline-none font-sans text-sm bg-paper"
+                    className="flex-1 p-3 border rounded-sm border-line focus:ring-1 focus:ring-olive-deep outline-none font-sans text-sm bg-white/75"
                   />
                   <button
                     type="submit"
@@ -194,20 +259,83 @@ export default function VenueDetails() {
                 )}
               </form>
             )}
-          </div>
+          </motion.div>
 
-          {/* Right Side: Integrated Live Map */}
-          <div className="flex-1 w-full h-96 lg:h-[600px] bg-stone-200 rounded-sm shadow-inner overflow-hidden border border-line">
-            <iframe
-              title="Wedding Venue Map"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              loading="lazy"
-              allowFullScreen
-              src={getMapSrc()}
-            />
-          </div>
+          {/* Right Side: Glass-Framed Integrated Live Map */}
+          <motion.div
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, delay: 0.1 }}
+            className="flex-1 w-full h-96 lg:h-[540px] p-2 glass-light rounded-2xl"
+          >
+            <div className="w-full h-full bg-stone-200 rounded-xl shadow-inner overflow-hidden">
+              <iframe
+                title="Wedding Venue Map"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                loading="lazy"
+                allowFullScreen
+                src={getMapSrc()}
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Bottom: Ceremony & Reception Details Cards (with Photos, Times & Notes) */}
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          {venueCards.map(({ key, venue }, idx) => (
+            <motion.article
+              key={key}
+              initial={{ opacity: 0, y: 22, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="glass-light rounded-2xl p-4 sm:p-5 flex flex-col overflow-hidden"
+            >
+              {/* Venue Photo with Frosted Time Pill */}
+              <div className="relative overflow-hidden rounded-xl">
+                <img
+                  src={venue.image}
+                  alt={venue.name}
+                  loading="lazy"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+                <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-olive-deep/85 backdrop-blur-md border border-white/30 text-butter text-[11px] tracking-[0.2em] uppercase font-sans shadow-sm">
+                  {venue.time}
+                </span>
+              </div>
+
+              {/* Venue Info */}
+              <div className="pt-5 pb-1 px-2 flex-1 flex flex-col justify-between text-center sm:text-left">
+                <div className="space-y-2">
+                  <p className="text-xs tracking-[0.22em] uppercase font-sans text-mocha-deep">
+                    {venue.title}
+                  </p>
+                  <h3 className="text-2xl sm:text-3xl font-serif text-olive-deep leading-snug">
+                    {venue.name}
+                  </h3>
+                  <p className="text-sm font-sans text-stone-600">{venue.address}</p>
+                  <p className="pt-1 text-sm italic font-serif text-stone-500">{venue.note}</p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-olive-deep/10 flex flex-wrap items-center justify-center sm:justify-between gap-3 font-sans">
+                  <span className="text-xs tracking-widest uppercase text-olive-deep font-medium">
+                    Starts at {venue.time}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => focusVenueOnMap(key)}
+                    className="text-xs tracking-widest uppercase text-mocha-deep hover:text-olive-deep transition-colors font-medium"
+                  >
+                    View on Map ↑
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

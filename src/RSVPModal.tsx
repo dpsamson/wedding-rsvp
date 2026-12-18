@@ -436,10 +436,30 @@ export default function RSVPModal() {
 
   return (
     <section
-      className="py-24 sm:py-32 bg-olive-deep flex justify-center px-4 md:px-8 scroll-mt-16"
+      className="relative py-24 sm:py-32 bg-olive-deep flex justify-center px-4 md:px-8 overflow-hidden scroll-mt-16"
       id="rsvp"
     >
-      <div className="relative w-full max-w-2xl p-6 sm:p-10 md:p-12 bg-ivory rounded-sm shadow-2xl border-t-4 border-mocha overflow-hidden">
+      {/* Rich internal ambient glow orbs behind the frosted RSVP card */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-8 -left-20 w-[26rem] h-[26rem] rounded-full bg-butter/24 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-olive/40 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-8 -right-20 w-[26rem] h-[26rem] rounded-full bg-champagne/22 blur-3xl"
+      />
+
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-2xl p-6 sm:p-10 md:p-12 glass-rsvp rounded-2xl border-t-4 border-t-mocha overflow-hidden"
+      >
         <LeafSprig className="absolute -top-3 -right-3 w-16 h-24 sm:w-20 sm:h-28 rotate-[200deg] opacity-40 pointer-events-none" />
         <LeafSprig className="absolute -bottom-4 -left-3 w-16 h-24 sm:w-20 sm:h-28 rotate-[20deg] opacity-40 pointer-events-none" />
         <h2 className="relative mb-2 text-3xl sm:text-4xl text-center font-serif text-olive-deep">
@@ -453,7 +473,7 @@ export default function RSVPModal() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="p-6 sm:p-8 mt-6 text-center border rounded-sm bg-paper border-mocha/40 text-olive-deep space-y-4"
+              className="p-6 sm:p-8 mt-6 text-center rounded-xl bg-white/55 backdrop-blur-md border border-white/80 shadow-xs text-olive-deep space-y-4"
             >
               {renderOutcomeContent()}
 
@@ -483,7 +503,7 @@ export default function RSVPModal() {
               className="mt-6"
             >
               {/* Welcome Header */}
-              <div className="p-5 mb-6 border border-stone-200 rounded-sm bg-paper">
+              <div className="p-5 mb-6 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 shadow-xs">
                 <p className="text-xs tracking-widest uppercase font-sans text-mocha-deep">
                   {isGroupParty ? 'Party Invitation' : 'Personal Invitation'}
                 </p>
@@ -537,7 +557,7 @@ export default function RSVPModal() {
                     return (
                       <div
                         key={member.name}
-                        className="p-4 border border-stone-200 rounded-sm bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                        className="p-4 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
@@ -684,7 +704,7 @@ export default function RSVPModal() {
                           type="button"
                           disabled={isSearching}
                           onClick={() => handleSelectChoice(choice)}
-                          className="w-full text-left px-4 py-3 rounded-sm border border-stone-200 bg-paper hover:border-mocha hover:bg-stone-50 transition-colors flex items-center justify-between gap-2"
+                          className="w-full text-left px-4 py-3 rounded-xl bg-white/55 backdrop-blur-md border border-white/80 hover:border-mocha hover:bg-white/75 transition-colors flex items-center justify-between gap-2"
                         >
                           <div>
                             <p className="font-serif text-lg text-olive-deep">{choice.name}</p>
@@ -705,7 +725,7 @@ export default function RSVPModal() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -32,7 +32,7 @@ export default function Polaroids() {
             whileInView={{ opacity: 1, y: 0, rotate: moment.rotate }}
             viewport={{ once: false, amount: 0.45 }}
             transition={{ type: 'spring', bounce: 0.35 }}
-            className="bg-paper p-3 pb-8 sm:p-4 sm:pb-12 shadow-2xl border border-line w-[min(22rem,calc(100vw-3rem))] sm:w-96"
+            className="glass-light rounded-xl p-3 pb-8 sm:p-4 sm:pb-12 w-[min(22rem,calc(100vw-3rem))] sm:w-96"
             style={{ zIndex: i }}
           >
             <img

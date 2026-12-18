@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { motion } from 'framer-motion';
+import IntroSplash from './IntroSplash';
 import AmbientVideo from './AmbientVideo';
 import Navbar from './Navbar';
 import Hero from './Hero';
 import Polaroids from './polaroids';
-import Details from './details';
 import Attire from './Attire';
 import VenueDetails from './venuedeets';
 import Sponsors from './sponsors';
@@ -14,10 +15,12 @@ import FloatingPlayer from './player';
 import { weddingConfig } from './config/wedding';
 
 export default function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(true);
   const [isSpotifyOpen, setIsSpotifyOpen] = useState(false);
 
   const hasVideo = Boolean(weddingConfig.media.prenupVideoUrl);
+  const handleIntroComplete = useCallback(() => setIntroDone(true), []);
 
   const handleToggleSpotify = () => {
     setIsSpotifyOpen((prev) => {
@@ -41,9 +44,16 @@ export default function App() {
 
   return (
     <div className="relative bg-ivory text-stone-800 min-h-screen">
+      <IntroSplash onComplete={handleIntroComplete} />
       <AmbientVideo isMuted={isVideoMuted} />
       <Navbar />
-      <Hero />
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: introDone ? 1 : 0.35 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
+      >
+        <Hero ready={introDone} />
+      </motion.div>
       <FloatingPlayer
         isOpen={isSpotifyOpen}
         onToggleOpen={handleToggleSpotify}
@@ -53,7 +63,6 @@ export default function App() {
       />
       <Polaroids />
       <div className="relative z-20 bg-ivory">
-        <Details />
         <Attire />
         <Sponsors />
         <Entourage />
