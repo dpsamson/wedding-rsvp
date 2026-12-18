@@ -6,6 +6,7 @@ const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'story', label: 'Our Story' },
   { id: 'details', label: 'Details' },
+  { id: 'attire', label: 'Attire' },
   { id: 'logistics', label: 'Directions' },
   { id: 'sponsors', label: 'Sponsors' },
   { id: 'entourage', label: 'Entourage' },

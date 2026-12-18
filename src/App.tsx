@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Hero from './Hero';
 import Polaroids from './polaroids';
 import Details from './details';
+import Attire from './Attire';
 import VenueDetails from './venuedeets';
 import Sponsors from './sponsors';
 import Entourage from './entourage';
@@ -53,6 +54,7 @@ export default function App() {
       <Polaroids />
       <div className="relative z-20">
         <Details />
+        <Attire />
         <VenueDetails />
         <Sponsors />
         <Entourage />
