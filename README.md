@@ -39,7 +39,7 @@ src/
 - Clone the repo
 - `npm install`
 - Copy `.env.example` to `.env.local` and set `VITE_GOOGLE_SCRIPT_URL`
-- Set up a Google Sheet with Row 1 columns: `Name`, `Group`, `Table`, `Role`, `Attending`, `Message`, `UpdatedAt`
+- Set up a Google Sheet with Row 1 columns: `Name`, `Group`, `Table`, `Role`, `Attending`, `Message`, `UpdatedAt` (you can import `google-apps-script/guest-list-starter.csv` via **File → Import** to pre-populate the Principal Sponsors and Entourage)
   - Leave `Group` blank for solo guests; give family members or +1s the same `Group` name to enable household RSVP
 - Paste `google-apps-script/Code.gs` into Extensions → Apps Script and deploy as a Web App (**Execute as: Me**, **Who has access: Anyone**)
 - Update wedding details, photos, and prenup video URL in `src/config/wedding.ts`
