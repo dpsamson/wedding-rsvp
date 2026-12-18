@@ -20,7 +20,7 @@ export default function Footer() {
           <LeafSprig className="w-10 h-14 -rotate-[60deg] opacity-80" color="#C9AD8C" />
           <div className="relative flex items-center justify-center w-24 h-24 rounded-full border border-mocha/60 bg-olive/40 shadow-inner">
             <div className="absolute inset-1.5 rounded-full border border-mocha/30" />
-            <span className="font-serif text-2xl tracking-widest text-butter">
+            <span className="font-serif text-2xl tracking-widest text-butter pl-[0.12em] translate-x-[1px]">
               {couple.monogram}
             </span>
           </div>

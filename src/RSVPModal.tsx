@@ -23,6 +23,24 @@ interface PartyData {
   members: GuestMember[];
 }
 
+interface MemberChange {
+  name: string;
+  previous: 'Yes' | 'No' | '';
+  current: 'Yes' | 'No';
+}
+
+interface SubmitOutcome {
+  kind: 'NEW' | 'UPDATED' | 'UNCHANGED';
+  changes: MemberChange[];
+  messageChanged: boolean;
+}
+
+function formatStatus(val: 'Yes' | 'No' | ''): string {
+  if (val === 'Yes') return 'Going';
+  if (val === 'No') return 'Declining';
+  return 'Not Yet Responded';
+}
+
 export default function RSVPModal() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchError, setSearchError] = useState('');
@@ -31,32 +49,47 @@ export default function RSVPModal() {
   const [choices, setChoices] = useState<GuestChoice[]>([]);
   const [party, setParty] = useState<PartyData | null>(null);
   const [attendanceMap, setAttendanceMap] = useState<Record<string, 'Yes' | 'No'>>({});
+  const [savedAttendance, setSavedAttendance] = useState<Record<string, 'Yes' | 'No' | ''>>({});
   const [message, setMessage] = useState('');
+  const [savedMessage, setSavedMessage] = useState('');
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [status, setStatus] = useState<'IDLE' | 'SUCCESS'>('IDLE');
+  const [submitOutcome, setSubmitOutcome] = useState<SubmitOutcome | null>(null);
 
   const scriptUrl = weddingConfig.rsvp.scriptUrl;
 
   const loadPartyIntoForm = (partyData: PartyData) => {
     const initialAttendance: Record<string, 'Yes' | 'No'> = {};
+    const baselineAttendance: Record<string, 'Yes' | 'No' | ''> = {};
     let existingMessage = '';
 
     for (const member of partyData.members) {
       const normalized = member.attending.trim().toLowerCase();
-      if (normalized === 'yes') initialAttendance[member.name] = 'Yes';
-      else if (normalized === 'no') initialAttendance[member.name] = 'No';
+      if (normalized === 'yes') {
+        initialAttendance[member.name] = 'Yes';
+        baselineAttendance[member.name] = 'Yes';
+      } else if (normalized === 'no') {
+        initialAttendance[member.name] = 'No';
+        baselineAttendance[member.name] = 'No';
+      } else {
+        baselineAttendance[member.name] = '';
+      }
+
       if (!existingMessage && member.message && member.message !== 'None') {
-        existingMessage = member.message;
+        existingMessage = member.message.trim();
       }
     }
 
     setParty(partyData);
     setChoices([]);
     setAttendanceMap(initialAttendance);
+    setSavedAttendance(baselineAttendance);
     setMessage(existingMessage);
+    setSavedMessage(existingMessage);
     setSubmitError('');
+    setSubmitOutcome(null);
     setStatus('IDLE');
   };
 
@@ -94,7 +127,7 @@ export default function RSVPModal() {
         return;
       }
 
-      // Fallback compatibility if the older single-guest Apps Script is still deployed
+      // Fallback compatibility if an older single-guest Apps Script is deployed
       loadPartyIntoForm({
         partyName: data.name,
         members: [
@@ -157,6 +190,25 @@ export default function RSVPModal() {
       return;
     }
 
+    const trimmedMsg = message.trim();
+    const changes: MemberChange[] = party.members.map((m) => ({
+      name: m.name,
+      previous: savedAttendance[m.name] ?? '',
+      current: attendanceMap[m.name],
+    }));
+
+    const hadAnyPrevious = changes.some((c) => c.previous !== '');
+    const attendanceChanged = changes.some((c) => c.previous !== c.current);
+    const messageChanged = trimmedMsg !== savedMessage;
+
+    // If everyone already responded with the exact same choices & message, show friendly notice
+    if (hadAnyPrevious && !attendanceChanged && !messageChanged) {
+      setSubmitError('');
+      setSubmitOutcome({ kind: 'UNCHANGED', changes, messageChanged: false });
+      setStatus('SUCCESS');
+      return;
+    }
+
     setSubmitError('');
     setIsSubmitting(true);
 
@@ -165,7 +217,7 @@ export default function RSVPModal() {
         name: m.name,
         attending: attendanceMap[m.name],
       })),
-      message: message.trim(),
+      message: trimmedMsg,
     };
 
     try {
@@ -182,6 +234,21 @@ export default function RSVPModal() {
         throw new Error(data.error || 'Failed to save your response.');
       }
 
+      // Update local baseline so editing again accurately reflects the newly saved choices
+      const nextSaved: Record<string, 'Yes' | 'No' | ''> = {};
+      const nextMembers = party.members.map((m) => {
+        nextSaved[m.name] = attendanceMap[m.name];
+        return { ...m, attending: attendanceMap[m.name], message: trimmedMsg };
+      });
+      setParty({ ...party, members: nextMembers });
+      setSavedAttendance(nextSaved);
+      setSavedMessage(trimmedMsg);
+
+      setSubmitOutcome({
+        kind: hadAnyPrevious ? 'UPDATED' : 'NEW',
+        changes,
+        messageChanged,
+      });
       setStatus('SUCCESS');
     } catch (err) {
       console.error('RSVP submit error:', err);
@@ -197,19 +264,175 @@ export default function RSVPModal() {
     setParty(null);
     setChoices([]);
     setAttendanceMap({});
+    setSavedAttendance({});
     setMessage('');
+    setSavedMessage('');
     setSearchError('');
     setSubmitError('');
+    setSubmitOutcome(null);
     setStatus('IDLE');
   };
 
   const hasExistingRsvp = Boolean(
-    party?.members.some((m) => m.attending && m.attending.trim() !== '')
+    party?.members.some((m) => (savedAttendance[m.name] ?? '') !== '')
   );
   const isGroupParty = Boolean(party && party.members.length > 1);
   const attendingCount = party
     ? party.members.filter((m) => attendanceMap[m.name] === 'Yes').length
     : 0;
+
+  const soloMember = !isGroupParty && party ? party.members[0] : null;
+  const soloSavedStatus = soloMember ? savedAttendance[soloMember.name] ?? '' : '';
+
+  const renderOutcomeContent = () => {
+    if (!party || !submitOutcome) return null;
+
+    if (submitOutcome.kind === 'UNCHANGED') {
+      return (
+        <>
+          <div className="mx-auto w-12 h-12 rounded-full bg-mocha/20 flex items-center justify-center text-mocha-deep">
+            <svg
+              className="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+          </div>
+          <p className="text-2xl font-serif">Already Responded</p>
+          <p className="font-sans text-sm text-stone-600">
+            {isGroupParty ? (
+              <>
+                Your party has already responded with these exact choices (
+                <span className="font-semibold text-olive-deep">
+                  {attendingCount} of {party.members.length} going
+                </span>
+                ) — no changes were made.
+              </>
+            ) : (
+              <>
+                You have already responded as{' '}
+                <span className="font-semibold text-olive-deep">
+                  {formatStatus(submitOutcome.changes[0]?.current ?? '')}
+                </span>{' '}
+                — no changes were made.
+              </>
+            )}
+          </p>
+        </>
+      );
+    }
+
+    if (submitOutcome.kind === 'UPDATED') {
+      const switchedChanges = submitOutcome.changes.filter(
+        (c) => c.previous !== '' && c.previous !== c.current
+      );
+
+      return (
+        <>
+          <div className="mx-auto w-12 h-12 rounded-full bg-olive-deep/10 flex items-center justify-center text-olive-deep">
+            <svg
+              className="w-6 h-6"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <p className="text-2xl font-serif">Response Updated, {party.partyName}!</p>
+
+          {!isGroupParty && switchedChanges.length === 1 ? (
+            <p className="font-sans text-sm text-stone-600">
+              Your response has been changed from{' '}
+              <span className="font-semibold text-stone-800">
+                {formatStatus(switchedChanges[0].previous)}
+              </span>{' '}
+              to{' '}
+              <span className="font-semibold text-olive-deep">
+                {formatStatus(switchedChanges[0].current)}
+              </span>
+              .{' '}
+              {switchedChanges[0].current === 'Yes'
+                ? "We can't wait to celebrate with you!"
+                : "Thank you for letting us know — you'll be missed!"}
+            </p>
+          ) : !isGroupParty ? (
+            <p className="font-sans text-sm text-stone-600">
+              Your note for the couple has been updated (attendance remains{' '}
+              <span className="font-semibold text-olive-deep">
+                {formatStatus(submitOutcome.changes[0]?.current ?? '')}
+              </span>
+              ).
+            </p>
+          ) : (
+            <div className="space-y-3 font-sans text-sm text-stone-600">
+              <p>Your party&apos;s RSVP has been updated:</p>
+              <ul className="max-w-md mx-auto space-y-1.5 text-left">
+                {submitOutcome.changes.map((c) => {
+                  const didSwitch = c.previous !== '' && c.previous !== c.current;
+                  return (
+                    <li
+                      key={c.name}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2 rounded-sm bg-ivory border border-line text-xs sm:text-sm"
+                    >
+                      <span className="font-serif text-olive-deep">{c.name}</span>
+                      {didSwitch ? (
+                        <span className="font-medium text-olive-deep whitespace-nowrap">
+                          {formatStatus(c.previous)} → {formatStatus(c.current)}
+                        </span>
+                      ) : (
+                        <span className="text-stone-500 whitespace-nowrap">
+                          {formatStatus(c.current)}
+                          {c.previous !== '' ? ' (unchanged)' : ''}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </>
+      );
+    }
+
+    // First-time RSVP ('NEW')
+    return (
+      <>
+        <div className="mx-auto w-12 h-12 rounded-full bg-olive-deep/10 flex items-center justify-center text-olive-deep">
+          <svg
+            className="w-6 h-6"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <p className="text-2xl font-serif">Thank you, {party.partyName}!</p>
+        <p className="font-sans text-sm text-stone-600">
+          {attendingCount > 0
+            ? isGroupParty
+              ? `We've saved your response (${attendingCount} of ${party.members.length} going). We can't wait to celebrate with you!`
+              : "Your response has been saved as Going. We can't wait to celebrate with you!"
+            : "Thank you for letting us know. You'll be missed on our special day!"}
+        </p>
+      </>
+    );
+  };
 
   return (
     <section
@@ -232,19 +455,7 @@ export default function RSVPModal() {
               exit={{ opacity: 0 }}
               className="p-6 sm:p-8 mt-6 text-center border rounded-sm bg-paper border-mocha/40 text-olive-deep space-y-4"
             >
-              <div className="mx-auto w-12 h-12 rounded-full bg-olive-deep/10 flex items-center justify-center text-olive-deep">
-                <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-              <p className="text-2xl font-serif">Thank you, {party.partyName}!</p>
-              <p className="font-sans text-sm text-stone-600">
-                {attendingCount > 0
-                  ? isGroupParty
-                    ? `We've saved your response (${attendingCount} of ${party.members.length} attending). We can't wait to celebrate with you!`
-                    : "Your response has been saved. We can't wait to celebrate with you!"
-                  : "Thank you for letting us know. You'll be missed on our special day!"}
-              </p>
+              {renderOutcomeContent()}
 
               <div className="pt-4 flex flex-wrap justify-center gap-3 font-sans">
                 <button
@@ -279,15 +490,15 @@ export default function RSVPModal() {
                 <h3 className="mt-1 text-2xl font-serif text-olive-deep">
                   Welcome, {party.partyName}
                 </h3>
-                {!isGroupParty && party.members[0] && (
+                {soloMember && (
                   <div className="mt-2 space-y-0.5 text-sm text-stone-600 font-sans">
                     <p>
-                      Listed as: <span className="font-semibold">{party.members[0].role}</span>
+                      Listed as: <span className="font-semibold">{soloMember.role}</span>
                     </p>
                     <p>
                       Assigned to:{' '}
                       <span className="font-semibold text-mocha-deep">
-                        Table {party.members[0].table}
+                        Table {soloMember.table}
                       </span>
                     </p>
                   </div>
@@ -295,8 +506,19 @@ export default function RSVPModal() {
               </div>
 
               {hasExistingRsvp && (
-                <div className="mb-6 px-4 py-3 rounded-sm bg-mocha/10 border border-mocha/40 text-xs sm:text-sm font-sans text-olive-deep">
-                  We already have a response on file — feel free to review or update it below.
+                <div className="mb-6 px-4 py-3 rounded-sm bg-mocha/15 border border-mocha/40 text-xs sm:text-sm font-sans text-olive-deep">
+                  {!isGroupParty && soloSavedStatus ? (
+                    <>
+                      You have already responded as{' '}
+                      <span className="font-semibold">{formatStatus(soloSavedStatus)}</span> — feel
+                      free to update your response below.
+                    </>
+                  ) : (
+                    <>
+                      We already have responses on file for your party — feel free to review or
+                      update them below.
+                    </>
+                  )}
                 </div>
               )}
 
@@ -311,13 +533,21 @@ export default function RSVPModal() {
 
                   {party.members.map((member) => {
                     const selected = attendanceMap[member.name];
+                    const prev = savedAttendance[member.name] ?? '';
                     return (
                       <div
                         key={member.name}
                         className="p-4 border border-stone-200 rounded-sm bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
-                        <div>
-                          <p className="font-serif text-lg text-olive-deep">{member.name}</p>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <p className="font-serif text-lg text-olive-deep">{member.name}</p>
+                            {prev && (
+                              <span className="px-2 py-0.5 rounded-full text-[10px] tracking-wider uppercase bg-champagne/70 text-olive-deep border border-mocha/30">
+                                Currently {formatStatus(prev)}
+                              </span>
+                            )}
+                          </div>
                           {isGroupParty && (
                             <p className="text-xs text-stone-500">
                               {member.role} · Table {member.table}
@@ -325,13 +555,13 @@ export default function RSVPModal() {
                           )}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-2 sm:w-auto w-full">
+                        <div className="grid grid-cols-2 gap-2 w-full sm:w-auto sm:shrink-0">
                           <button
                             type="button"
                             onClick={() =>
-                              setAttendanceMap((prev) => ({ ...prev, [member.name]: 'Yes' }))
+                              setAttendanceMap((prevMap) => ({ ...prevMap, [member.name]: 'Yes' }))
                             }
-                            className={`px-3.5 py-2.5 text-xs tracking-wider uppercase rounded-sm border transition-colors ${
+                            className={`px-3.5 py-2.5 text-xs tracking-wider uppercase whitespace-nowrap rounded-sm border transition-colors ${
                               selected === 'Yes'
                                 ? 'bg-olive-deep text-ivory border-olive-deep font-semibold'
                                 : 'bg-white text-stone-600 border-stone-300 hover:border-olive-deep'
@@ -342,9 +572,9 @@ export default function RSVPModal() {
                           <button
                             type="button"
                             onClick={() =>
-                              setAttendanceMap((prev) => ({ ...prev, [member.name]: 'No' }))
+                              setAttendanceMap((prevMap) => ({ ...prevMap, [member.name]: 'No' }))
                             }
-                            className={`px-3.5 py-2.5 text-xs tracking-wider uppercase rounded-sm border transition-colors ${
+                            className={`px-3.5 py-2.5 text-xs tracking-wider uppercase whitespace-nowrap rounded-sm border transition-colors ${
                               selected === 'No'
                                 ? 'bg-stone-700 text-ivory border-stone-700 font-semibold'
                                 : 'bg-white text-stone-600 border-stone-300 hover:border-stone-500'
