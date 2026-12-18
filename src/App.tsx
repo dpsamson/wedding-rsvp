@@ -52,7 +52,7 @@ export default function App() {
         onToggleVideoMute={handleToggleVideoMute}
       />
       <Polaroids />
-      <div className="relative z-20">
+      <div className="relative z-20 bg-ivory">
         <Details />
         <Attire />
         <Sponsors />

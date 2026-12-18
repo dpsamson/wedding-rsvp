@@ -98,7 +98,7 @@ export default function Attire() {
   return (
     <section
       id="attire"
-      className="relative py-24 sm:py-28 bg-champagne/25 border-t border-line overflow-hidden scroll-mt-16"
+      className="relative py-24 sm:py-28 bg-champagne-soft border-t border-line overflow-hidden scroll-mt-16"
     >
       {/* Subtle botanical corners */}
       <LeafSprig className="absolute -top-6 -right-6 w-28 h-40 sm:w-36 sm:h-48 rotate-[210deg] opacity-35 pointer-events-none" />

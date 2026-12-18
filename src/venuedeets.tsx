@@ -32,7 +32,7 @@ export default function VenueDetails() {
   const churchToReceptionMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${church.mapQuery}&destination=${reception.mapQuery}`;
 
   return (
-    <section className="py-24 bg-champagne/20 border-t border-line scroll-mt-16" id="logistics">
+    <section className="py-24 bg-champagne-soft border-t border-line scroll-mt-16" id="logistics">
       <div className="max-w-6xl px-4 mx-auto lg:px-8">
         <h2 className="mb-12 text-4xl sm:text-5xl text-center text-olive-deep font-serif">
           Directions

@@ -4,8 +4,6 @@ import polaroid2 from '../assets/polaroid-2.jpg';
 import polaroid3 from '../assets/polaroid-3.jpg';
 import churchImg from '../assets/church.jpg';
 import venueImg from '../assets/venue.jpg';
-import maidOfHonorImg from '../assets/women.png';
-import bestManImg from '../assets/men.png';
 
 export const weddingConfig = {
   couple: {
@@ -152,8 +150,8 @@ export const weddingConfig = {
 
   entourage: {
     vips: [
-      { role: 'Best Man', name: 'Mr. Jan Matthew Pasco', image: bestManImg },
-      { role: 'Maid of Honor', name: 'Ms. Kian Tamia Samson', image: maidOfHonorImg },
+      { role: 'Best Man', name: 'Mr. Jan Matthew Pasco' },
+      { role: 'Maid of Honor', name: 'Ms. Kian Tamia Samson' },
     ],
     secondarySponsors: [
       {

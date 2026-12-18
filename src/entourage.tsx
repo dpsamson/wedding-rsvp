@@ -1,68 +1,218 @@
 import { motion } from 'framer-motion';
 import { weddingConfig } from './config/wedding';
+import LeafSprig from './LeafSprig';
 
 export default function Entourage() {
-  const { vips, groomsmen, bridesmaids } = weddingConfig.entourage;
+  const { vips, secondarySponsors, groomsmen, bridesmaids, bearers, flowerGirls } =
+    weddingConfig.entourage;
+
+  const bestMan = vips[0];
+  const maidOfHonor = vips[1];
 
   return (
-    <section className="relative py-24 sm:py-32 bg-ivory text-olive-deep overflow-hidden scroll-mt-16" id="entourage">
-      
+    <section
+      className="relative py-24 sm:py-32 bg-ivory text-olive-deep overflow-hidden scroll-mt-16"
+      id="entourage"
+    >
       {/* Abstract Shimmer Background */}
-      <motion.div 
+      <motion.div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'linear-gradient(135deg, transparent 20%, rgba(245, 230, 163, 0.35) 50%, transparent 80%)',
+          background:
+            'linear-gradient(135deg, transparent 20%, rgba(245, 230, 163, 0.35) 50%, transparent 80%)',
           backgroundSize: '300% 300%',
         }}
-        animate={{ backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        animate={{ backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
       />
 
-      <div className="relative z-10 max-w-6xl px-8 mx-auto text-center">
-        <h2 className="mb-16 text-5xl font-serif text-olive-deep">The Entourage</h2>
+      {/* Subtle botanical corners */}
+      <LeafSprig className="absolute -top-6 -left-6 w-28 h-40 sm:w-36 sm:h-48 rotate-[135deg] opacity-30 pointer-events-none" />
+      <LeafSprig className="absolute -bottom-8 -right-6 w-28 h-40 sm:w-36 sm:h-48 -rotate-[35deg] opacity-30 pointer-events-none" />
 
-        {/* Distinct Design for Best Man & Maid of Honor */}
-        <div className="flex flex-col items-center justify-center gap-12 mb-20 md:flex-row">
-          {vips.map((vip, i) => (
-            <motion.div key={i} whileHover={{ scale: 1.02 }} className="flex flex-col items-center">
-              
-              {/* Clean arch frame with centered Filipiniana SVG Crest */}
-              <div className="relative flex items-center justify-center w-64 h-80 mb-6 bg-paper rounded-t-full border-4 border-mocha/50 shadow-xl overflow-hidden">
-                
-                {vip.image ? (
-                  <img src={vip.image} alt={vip.role} className="w-full h-full object-cover" />
-                ) : (
-                  <svg viewBox="0 0 100 100" className="w-24 h-24 text-mocha opacity-70" fill="currentColor">
-                    <path d="M50 0L54 35L85 15L65 46L100 50L65 54L85 85L54 65L50 100L46 65L15 85L35 54L0 50L35 46L15 15L46 35L50 0Z" />
-                    <circle cx="50" cy="50" r="15" fill="#FFFDF8" stroke="currentColor" strokeWidth="4"/>
-                  </svg>
-                )}
+      <div className="relative z-10 max-w-5xl px-4 sm:px-8 mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5 }}
+          className="mb-12 sm:mb-16"
+        >
+          <p className="text-xs tracking-[0.25em] uppercase font-sans text-mocha-deep">
+            Standing Beside Us
+          </p>
+          <h2 className="mt-2 text-4xl sm:text-5xl font-serif text-olive-deep">The Entourage</h2>
+          <div className="w-12 h-0.5 bg-mocha mx-auto mt-5" />
+        </motion.div>
 
-              </div>
+        {/* 1. Best Man & Maid of Honor — Elevated Deep Olive VIP Stationery Cards */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+          className="max-w-3xl mx-auto mb-14 sm:mb-16"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch gap-5 md:gap-6">
+            {bestMan && (
+              <motion.div
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.25 }}
+                className="relative bg-olive-deep text-ivory border border-mocha/45 rounded-xl px-7 py-8 sm:py-9 shadow-[0_14px_36px_rgba(74,86,53,0.2)] flex flex-col items-center justify-center overflow-hidden"
+              >
+                {/* Inset stationery frame */}
+                <span className="pointer-events-none absolute inset-2.5 rounded-lg border border-butter/25" />
+                <LeafSprig
+                  className="pointer-events-none absolute -bottom-4 -right-3 w-16 h-24 -rotate-12 opacity-15"
+                  color="#F5E6A3"
+                />
+                <p className="relative text-xs font-semibold tracking-[0.28em] uppercase font-sans text-butter">
+                  {bestMan.role}
+                </p>
+                <div className="relative w-10 h-px bg-butter/55 my-4" />
+                <h3 className="relative text-2xl sm:text-[1.7rem] font-serif text-ivory tracking-wide">
+                  {bestMan.name}
+                </h3>
+              </motion.div>
+            )}
 
-              {/* Name and Role */}
-              <h3 className="mb-1 text-2xl font-serif text-olive-deep">{vip.name}</h3>
-              <p className="text-sm tracking-widest uppercase font-sans text-stone-500">{vip.role}</p>
-            </motion.div>
-          ))}
+            {/* Delicate olive-sprig center divider */}
+            <div className="flex md:flex-col items-center justify-center gap-3">
+              <span className="w-12 h-px md:w-px md:h-10 bg-linear-to-r md:bg-linear-to-b from-transparent via-mocha/70 to-transparent" />
+              <LeafSprig className="w-7 h-10 opacity-75" />
+              <span className="w-12 h-px md:w-px md:h-10 bg-linear-to-r md:bg-linear-to-b from-transparent via-mocha/70 to-transparent" />
+            </div>
+
+            {maidOfHonor && (
+              <motion.div
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.25 }}
+                className="relative bg-olive-deep text-ivory border border-mocha/45 rounded-xl px-7 py-8 sm:py-9 shadow-[0_14px_36px_rgba(74,86,53,0.2)] flex flex-col items-center justify-center overflow-hidden"
+              >
+                {/* Inset stationery frame */}
+                <span className="pointer-events-none absolute inset-2.5 rounded-lg border border-butter/25" />
+                <LeafSprig
+                  className="pointer-events-none absolute -bottom-4 -left-3 w-16 h-24 rotate-12 -scale-x-100 opacity-15"
+                  color="#F5E6A3"
+                />
+                <p className="relative text-xs font-semibold tracking-[0.28em] uppercase font-sans text-butter">
+                  {maidOfHonor.role}
+                </p>
+                <div className="relative w-10 h-px bg-butter/55 my-4" />
+                <h3 className="relative text-2xl sm:text-[1.7rem] font-serif text-ivory tracking-wide">
+                  {maidOfHonor.name}
+                </h3>
+              </motion.div>
+            )}
+          </div>
+        </motion.div>
+
+        {/* 2. Secondary Sponsors (Candle, Veil, Cord) */}
+        <div className="border-t border-line pt-14 sm:pt-16">
+          <p className="text-xs tracking-[0.25em] uppercase font-sans text-mocha-deep">
+            Secondary Sponsors
+          </p>
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {secondarySponsors.map((group, idx) => (
+              <motion.div
+                key={group.role}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="relative bg-olive text-ivory border border-mocha/40 rounded-xl p-6 shadow-[0_10px_28px_rgba(74,86,53,0.16)] flex flex-col items-center overflow-hidden"
+              >
+                <span className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-butter/40" />
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-butter/40" />
+                <h3 className="text-sm font-semibold tracking-[0.2em] uppercase font-sans text-butter">
+                  {group.role}
+                </h3>
+                <p className="mt-1 text-xs italic font-serif text-champagne/90">{group.meaning}</p>
+                <div className="w-8 h-px bg-butter/45 my-4" />
+                <ul className="space-y-1.5 font-serif text-lg text-ivory">
+                  {group.members.map((member) => (
+                    <li key={member}>{member}</li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
-        {/* Groomsmen & Bridesmaids List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 border-t border-stone-300 pt-16">
+        {/* 3. Groomsmen & Bridesmaids */}
+        <div className="mt-14 sm:mt-16 border-t border-line pt-14 sm:pt-16 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
           <div>
-            <h3 className="mb-8 text-xl font-semibold tracking-widest uppercase text-olive-deep font-sans">Groomsmen</h3>
-            <ul className="space-y-4 font-serif text-xl text-stone-700">
-              {groomsmen.map((name, i) => <li key={i}>{name}</li>)}
+            <h3 className="mb-6 text-base sm:text-lg font-semibold tracking-widest uppercase text-mocha-deep font-sans">
+              Groomsmen
+            </h3>
+            <ul className="space-y-3 font-serif text-lg sm:text-xl text-stone-700">
+              {groomsmen.map((name, i) => (
+                <li
+                  key={`groomsman-${i}`}
+                  className={name === 'TBA' ? 'italic text-stone-400 text-base' : ''}
+                >
+                  {name}
+                </li>
+              ))}
             </ul>
           </div>
           <div>
-            <h3 className="mb-8 text-xl font-semibold tracking-widest uppercase text-olive-deep font-sans">Bridesmaids</h3>
-            <ul className="space-y-4 font-serif text-xl text-stone-700">
-              {bridesmaids.map((name, i) => <li key={i}>{name}</li>)}
+            <h3 className="mb-6 text-base sm:text-lg font-semibold tracking-widest uppercase text-mocha-deep font-sans">
+              Bridesmaids
+            </h3>
+            <ul className="space-y-3 font-serif text-lg sm:text-xl text-stone-700">
+              {bridesmaids.map((name, i) => (
+                <li
+                  key={`bridesmaid-${i}`}
+                  className={name === 'TBA' ? 'italic text-stone-400 text-base' : ''}
+                >
+                  {name}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
-        
+
+        {/* 4. Bearers & Flower Girls */}
+        <div className="mt-14 sm:mt-16 border-t border-line pt-14 sm:pt-16 space-y-12">
+          {/* Ring, Coin & Bible Bearers */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
+            {bearers.map((bearer, idx) => (
+              <motion.div
+                key={bearer.role}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                className="bg-olive/15 border border-olive/30 rounded-xl px-5 py-5 shadow-xs"
+              >
+                <p className="text-xs font-semibold tracking-[0.2em] uppercase font-sans text-olive-deep/80">
+                  {bearer.role}
+                </p>
+                <p className="mt-2 font-serif text-lg sm:text-xl text-olive-deep">
+                  {bearer.name}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Flower Girls */}
+          <div>
+            <h3 className="mb-6 text-sm sm:text-base font-semibold tracking-[0.25em] uppercase text-mocha-deep font-sans">
+              Flower Girls
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+              {flowerGirls.map((girl) => (
+                <div
+                  key={girl}
+                  className="bg-olive/15 border border-olive/30 rounded-lg px-4 py-3.5 font-serif text-base sm:text-lg text-olive-deep shadow-xs"
+                >
+                  {girl}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -6,6 +6,7 @@
   --color-olive-deep: #4A5635;     /* Deep olive — dark sections & text (high contrast) */
   --color-olive-darker: #3A4429;   /* Hover state for olive buttons */
   --color-champagne: #F7E7CE;      /* Champagne — official */
+  --color-champagne-soft: #FBF4E6; /* Solid soft champagne section background (opaque) */
   --color-mocha: #C9AD8C;          /* Light mocha — official (borders, decor) */
   --color-mocha-deep: #8A6D4B;     /* Darker mocha — readable accent text on light bg */
   --color-butter: #F5E6A3;         /* Butter yellow — official (accents on dark bg) */
