@@ -5,7 +5,7 @@ export default function Entourage() {
   const { vips, groomsmen, bridesmaids } = weddingConfig.entourage;
 
   return (
-    <div className="relative py-32 bg-ivory text-olive-deep overflow-hidden" id="entourage">
+    <section className="relative py-24 sm:py-32 bg-ivory text-olive-deep overflow-hidden scroll-mt-16" id="entourage">
       
       {/* Abstract Shimmer Background */}
       <motion.div 
@@ -64,6 +64,6 @@ export default function Entourage() {
         </div>
         
       </div>
-    </div>
+    </section>
   );
 }

@@ -43,7 +43,7 @@ export default function Sponsors() {
 
   return (
     // Added relative so the absolute background stays inside this section
-    <div className="relative py-32 bg-olive overflow-hidden" id="sponsors">
+    <section className="relative py-24 sm:py-32 bg-olive overflow-hidden scroll-mt-16" id="sponsors">
       
       {/* The new moving background layer */}
       <FloatingAccents />
@@ -92,6 +92,6 @@ export default function Sponsors() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

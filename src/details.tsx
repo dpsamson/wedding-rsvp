@@ -5,7 +5,7 @@ export default function Details() {
   const { church, reception } = weddingConfig.venues;
   return (
     // relative z-20 forces this section to layer on top of the scrolling polaroids, hiding them cleanly.
-    <div className="relative z-20 py-32 bg-olive-deep text-ivory overflow-hidden" id="details">
+    <section className="relative z-20 py-24 sm:py-32 bg-olive-deep text-ivory overflow-hidden scroll-mt-16" id="details">
       <div className="max-w-6xl px-8 mx-auto">
         
         {/* Main Details Header */}
@@ -86,6 +86,6 @@ export default function Details() {
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }

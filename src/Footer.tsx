@@ -48,6 +48,9 @@ export default function Footer() {
           <a href="#details" onClick={(e) => scrollToSection(e, 'details')} className="hover:text-butter transition-colors">
             Details
           </a>
+          <a href="#attire" onClick={(e) => scrollToSection(e, 'attire')} className="hover:text-butter transition-colors">
+            Attire
+          </a>
           <a href="#logistics" onClick={(e) => scrollToSection(e, 'logistics')} className="hover:text-butter transition-colors">
             Directions
           </a>

@@ -55,9 +55,9 @@ export default function App() {
       <div className="relative z-20">
         <Details />
         <Attire />
-        <VenueDetails />
         <Sponsors />
         <Entourage />
+        <VenueDetails />
         <RSVPModal />
         <Footer />
       </div>

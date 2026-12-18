@@ -7,9 +7,9 @@ const NAV_LINKS = [
   { id: 'story', label: 'Our Story' },
   { id: 'details', label: 'Details' },
   { id: 'attire', label: 'Attire' },
-  { id: 'logistics', label: 'Directions' },
   { id: 'sponsors', label: 'Sponsors' },
   { id: 'entourage', label: 'Entourage' },
+  { id: 'logistics', label: 'Directions' },
 ] as const;
 
 export default function Navbar() {
