@@ -39,7 +39,7 @@ export const weddingConfig = {
      * OR paste a hosted MP4 URL (e.g. Cloudinary / Cloudflare R2).
      * While empty, the poster image displays cleanly as the ambient background.
      */
-    prenupVideoUrl: '/james%20doakes%20dexter%20meme.mp4',
+    prenupVideoUrl: '/prenup-placeholder.mp4',
     prenupPoster: heroPoster,
     spotifyEmbedUrl:
       'https://open.spotify.com/embed/playlist/1izSVrHOiV7JsKs0B51QiF?utm_source=generator',
